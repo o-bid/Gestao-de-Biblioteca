@@ -1,4 +1,6 @@
 package com.gerenciamento.biblioteca.blumenau.repository;
 
-public class BibliotecaRepository {
+public interface BibliotecaRepository extends JpaRepository<BibliotecaModel, Long> {
+    Optional<BibliotecaModel> findByIsbn(String isbn);
+    boolean existsByIsbn(String isbn);
 }
