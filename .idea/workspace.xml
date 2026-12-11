@@ -10,100 +10,12 @@
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="backend" />
-      </map>
-    </option>
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-  </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {
-    &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;o-bid&quot;
-  }
-}</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/o-bid/Gestao-de-Biblioteca.git&quot;,
-    &quot;accountId&quot;: &quot;513a3128-8956-4d29-9c79-2da3b89aa7f3&quot;
-  }
-}</component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 5,
-  &quot;fromUser&quot;: false
-}</component>
-  <component name="ProjectId" id="3L3T1kAsLOyPKBC37AHI1bNPLK7" />
-  <component name="ProjectViewState">
-    <option name="hideEmptyMiddlePackages" value="true" />
-    <option name="showLibraryContents" value="true" />
-  </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "agentbridge.globalDefaults.handled": "true",
-    "agentbridge.globalDefaults.synced.agent": "-:e3b0c44298fc1c149afbf4c8",
-    "agentbridge.globalDefaults.synced.chat-history": "-:049fe1bb2cbf694785cdd74d",
-    "agentbridge.globalDefaults.synced.cleanup": "-:63fb0caf75720af9b1a3139c",
-    "agentbridge.globalDefaults.synced.client-options": "-:e3b0c44298fc1c149afbf4c8",
-    "agentbridge.globalDefaults.synced.code-graph": "-:74d207741c692bbc783a6563",
-    "agentbridge.globalDefaults.synced.custom-mcp": "-:7485568a89b68ed94ba7a8ae",
-    "agentbridge.globalDefaults.synced.diagnostic-filters": "-:a3b1311425f10e5ea8a10172",
-    "agentbridge.globalDefaults.synced.mcp-server": "-:068c5a5ae5a8550434d30011",
-    "agentbridge.globalDefaults.synced.memory": "-:c80a8f45eb0e7b1daa107afc",
-    "agentbridge.globalDefaults.synced.tool-permissions": "-:e3b0c44298fc1c149afbf4c8",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "frontend",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Athay/OneDrive/Documents/dev/Gerenciamento-de-Biblioteca-backend/Gerenciamento-de-Biblioteca-backend",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "to.speed.mode.migration.done": "true"
+    "node.js.selected.package.tslint": "(autodetect)"
   }
 }]]></component>
-  <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\Athay\OneDrive\Documents\dev\Gerenciamento-de-Biblioteca-backend\Gerenciamento-de-Biblioteca-backend\backend\src\main\java\com\gerenciamento\biblioteca\blumenau" />
-      <recent name="C:\Users\Athay\OneDrive\Documents\dev\Gerenciamento-de-Biblioteca-backend\Gerenciamento-de-Biblioteca-backend" />
-    </key>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
-      </set>
-    </attachedChunks>
-  </component>
   <component name="TaskManager">
-    <task active="true" id="Default" summary="Default task">
-      <changelist id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="" />
-      <created>1792681538596</created>
-      <option name="number" value="Default" />
-      <option name="presentableId" value="Default" />
-      <updated>1792681538596</updated>
-    </task>
     <servers />
-  </component>
-  <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
-  </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="atualizando" />
-    <MESSAGE value="feat 05 / atualizando projeto" />
-    <MESSAGE value="feat 06 / atualizando projeto" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat 06 / atualizando projeto" />
   </component>
 </project>
