@@ -4,18 +4,111 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 06 / atualizando projeto" />
+    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 07 / atualizando projeto frontend">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/README.MD" beforeDir="false" afterPath="$PROJECT_DIR$/backend/README.MD" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/controller/BibliotecaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/controller/BibliotecaController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/dto/LivroRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/dto/LivroRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/mapper/BibliotecaMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/mapper/BibliotecaMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/model/BibliotecaModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/model/BibliotecaModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/repository/BibliotecaRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/repository/BibliotecaRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/service/BibliotecaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/service/BibliotecaService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/styles.css" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "node.js.selected.package.tslint": "(autodetect)"
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "o-bid"
   }
 }]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/o-bid/Gestao-de-Biblioteca.git",
+    "accountId": "513a3128-8956-4d29-9c79-2da3b89aa7f3"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3NLWcffYFbukGnaNqUvC9c25b3C" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "agentbridge.globalDefaults.handled": "true",
+    "agentbridge.globalDefaults.synced.agent": "-:e3b0c44298fc1c149afbf4c8",
+    "agentbridge.globalDefaults.synced.chat-history": "-:049fe1bb2cbf694785cdd74d",
+    "agentbridge.globalDefaults.synced.cleanup": "-:63fb0caf75720af9b1a3139c",
+    "agentbridge.globalDefaults.synced.client-options": "-:e3b0c44298fc1c149afbf4c8",
+    "agentbridge.globalDefaults.synced.code-graph": "-:74d207741c692bbc783a6563",
+    "agentbridge.globalDefaults.synced.custom-mcp": "-:7485568a89b68ed94ba7a8ae",
+    "agentbridge.globalDefaults.synced.diagnostic-filters": "-:a3b1311425f10e5ea8a10172",
+    "agentbridge.globalDefaults.synced.mcp-server": "-:068c5a5ae5a8550434d30011",
+    "agentbridge.globalDefaults.synced.memory": "-:c80a8f45eb0e7b1daa107afc",
+    "agentbridge.globalDefaults.synced.tool-permissions": "-:e3b0c44298fc1c149afbf4c8",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "frontend",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 06 / atualizando projeto" />
+      <created>1797026912913</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797026912913</updated>
+    </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat 06 / atualizando projeto" />
+    <MESSAGE value="feat 07 / atualizando projeto frontend" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat 07 / atualizando projeto frontend" />
   </component>
 </project>

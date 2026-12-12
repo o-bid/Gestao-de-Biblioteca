@@ -1,4 +1,10 @@
-package com.gerenciamento.dto;
+package com.gerenciamento.biblioteca.blumenau.dto;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public record LivroRequest (
         @NotBlank @Size(max = 255) String titulo,
@@ -7,21 +13,6 @@ public record LivroRequest (
         @Size(max = 150) String editora,
         @Min(0) @Max(3000) Integer anoPublicacao,
         @Size(max = 100) String categoria,
-        @Min(0) Integer quantidadeTotal
-) {
-}
-
-public record LivroResponse(
-        Long id,
-        String titulo,
-        String autor,
-        String isbn,
-        String editora,
-        Integer anoPublicacao,
-        String categoria,
-        int quantidadeTotal,
-        int quantidadeDisponivel,
-        java.time.Instant criadoEm,
-        java.time.Instant atualizadoEm
+        @NotNull @Min(0) Integer quantidadeTotal
 ) {
 }
