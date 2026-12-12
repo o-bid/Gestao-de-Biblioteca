@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 08 / Atualizando sistema">
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/README.MD" beforeDir="false" afterPath="$PROJECT_DIR$/backend/README.MD" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/proxy.conf.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/proxy.conf.js" afterDir="false" />
-    </list>
+    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 09 / Atualizando sistema" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -98,6 +89,7 @@
     <MESSAGE value="feat 06 / atualizando projeto" />
     <MESSAGE value="feat 07 / atualizando projeto frontend" />
     <MESSAGE value="feat 08 / Atualizando sistema" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat 08 / Atualizando sistema" />
+    <MESSAGE value="feat 09 / Atualizando sistema" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat 09 / Atualizando sistema" />
   </component>
 </project>
