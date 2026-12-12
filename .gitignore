@@ -32,6 +32,12 @@ build/
 ### VS Code ###
 .vscode/
 
+### Dependencies and generated artifacts ###
+node_modules/
+frontend/dist/
+frontend/.angular/
+
 ### Environment variables ###
 .env
-.env.example
+.env.*
+!.env.example
