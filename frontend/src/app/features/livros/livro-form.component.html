@@ -1,0 +1,111 @@
+<section class="page form-page" aria-labelledby="form-title">
+  <a class="back-link" routerLink="/livros">← Voltar para livros</a>
+  <header>
+    <p class="eyebrow">Acervo</p>
+    <h1 id="form-title">{{ editando ? 'Editar livro' : 'Cadastrar livro' }}</h1>
+  </header>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <p role="status">Carregando dados do livro…</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" noValidate>
+      <div class="form-grid">
+        <div class="field field-wide">
+          <label for="titulo">Título <span aria-hidden="true">*</span></label>
+          <input
+            id="titulo"
+            formControlName="titulo"
+            maxlength="255"
+            [attr.aria-invalid]="campoInvalido('titulo')"
+          />
+          @if (campoInvalido('titulo')) {
+            <small class="field-error">Informe o título, com no máximo 255 caracteres.</small>
+          }
+        </div>
+
+        <div class="field field-wide">
+          <label for="autor">Autor <span aria-hidden="true">*</span></label>
+          <input
+            id="autor"
+            formControlName="autor"
+            maxlength="255"
+            [attr.aria-invalid]="campoInvalido('autor')"
+          />
+          @if (campoInvalido('autor')) {
+            <small class="field-error">Informe o autor, com no máximo 255 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="isbn">ISBN</label>
+          <input id="isbn" formControlName="isbn" maxlength="32" placeholder="Ex.: 978-85-..." />
+          @if (campoInvalido('isbn')) {
+            <small class="field-error">ISBN deve ter no máximo 32 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="editora">Editora</label>
+          <input id="editora" formControlName="editora" maxlength="150" />
+          @if (campoInvalido('editora')) {
+            <small class="field-error">Editora deve ter no máximo 150 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="anoPublicacao">Ano de publicação</label>
+          <input
+            id="anoPublicacao"
+            type="number"
+            min="0"
+            max="3000"
+            formControlName="anoPublicacao"
+          />
+          @if (campoInvalido('anoPublicacao')) {
+            <small class="field-error">Informe um ano entre 0 e 3000.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoria</label>
+          <input id="categoria" formControlName="categoria" maxlength="100" />
+          @if (campoInvalido('categoria')) {
+            <small class="field-error">Categoria deve ter no máximo 100 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="quantidadeTotal"
+            >Quantidade de exemplares <span aria-hidden="true">*</span></label
+          >
+          <input
+            id="quantidadeTotal"
+            type="number"
+            min="0"
+            step="1"
+            formControlName="quantidadeTotal"
+          />
+          @if (campoInvalido('quantidadeTotal')) {
+            <small class="field-error">Informe uma quantidade inteira maior ou igual a zero.</small>
+          }
+        </div>
+      </div>
+
+      <p class="form-hint">
+        Campos marcados com <span aria-hidden="true">*</span> são obrigatórios. A quantidade
+        disponível é atualizada preservando exemplares já emprestados.
+      </p>
+
+      <div class="form-actions">
+        <a class="button" routerLink="/livros">Cancelar</a>
+        <button class="button button-primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Salvando…' : editando ? 'Salvar alterações' : 'Cadastrar livro' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>
