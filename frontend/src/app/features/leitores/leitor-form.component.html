@@ -1,0 +1,91 @@
+<section class="page form-page" aria-labelledby="form-title">
+  <a class="back-link" routerLink="/leitores">← Voltar para leitores</a>
+  <header>
+    <p class="eyebrow">Cadastro</p>
+    <h1 id="form-title">{{ editando ? 'Editar leitor' : 'Cadastrar leitor' }}</h1>
+  </header>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <p role="status">Carregando dados do leitor…</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" noValidate>
+      <div class="form-grid">
+        <div class="field field-wide">
+          <label for="nome">Nome <span aria-hidden="true">*</span></label>
+          <input
+            id="nome"
+            formControlName="nome"
+            maxlength="255"
+            [attr.aria-invalid]="campoInvalido('nome')"
+          />
+          @if (campoInvalido('nome')) {
+            <small class="field-error">Informe o nome, com no máximo 255 caracteres.</small>
+          }
+        </div>
+
+        <div class="field field-wide">
+          <label for="email">E-mail <span aria-hidden="true">*</span></label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            maxlength="255"
+            [attr.aria-invalid]="campoInvalido('email')"
+          />
+          @if (campoInvalido('email')) {
+            <small class="field-error">Informe um e-mail válido.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="telefone">Telefone</label>
+          <input
+            id="telefone"
+            formControlName="telefone"
+            maxlength="30"
+            placeholder="(47) 99999-0000"
+          />
+          @if (campoInvalido('telefone')) {
+            <small class="field-error">Telefone deve ter no máximo 30 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="documento">Documento</label>
+          <input
+            id="documento"
+            formControlName="documento"
+            maxlength="32"
+            placeholder="CPF, RG ou matrícula"
+          />
+          @if (campoInvalido('documento')) {
+            <small class="field-error">Documento deve ter no máximo 32 caracteres.</small>
+          }
+        </div>
+
+        <div class="field field-wide checkbox-field">
+          <label for="ativo">
+            <input id="ativo" type="checkbox" formControlName="ativo" />
+            Leitor ativo (pode realizar empréstimos)
+          </label>
+        </div>
+      </div>
+
+      <p class="form-hint">
+        Campos marcados com <span aria-hidden="true">*</span> são obrigatórios. E-mail e documento
+        não podem se repetir.
+      </p>
+
+      <div class="form-actions">
+        <a class="button" routerLink="/leitores">Cancelar</a>
+        <button class="button button-primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Salvando…' : editando ? 'Salvar alterações' : 'Cadastrar leitor' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

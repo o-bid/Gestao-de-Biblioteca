@@ -1,0 +1,147 @@
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.form-page {
+  padding-top: 0.5rem;
+}
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  text-decoration: none;
+}
+.back-link:hover {
+  color: var(--accent);
+}
+header {
+  margin-bottom: 1.5rem;
+}
+h1 {
+  margin: 0.15rem 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.field-wide {
+  grid-column: 1 / -1;
+}
+.field label {
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.field label span,
+.form-hint span {
+  color: var(--danger);
+}
+.field input,
+.field select {
+  width: 100%;
+}
+.field-error {
+  color: var(--danger);
+}
+.field [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.form-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.6rem 0.85rem;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--surface-hover);
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.button-primary:hover {
+  background: var(--accent-hover);
+}
+
+.message {
+  padding: 1rem;
+  margin: 0 0 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.message-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+}
+.message .button {
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .field-wide {
+    grid-column: auto;
+  }
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  .form-actions .button {
+    width: 100%;
+  }
+}

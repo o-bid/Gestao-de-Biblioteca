@@ -1,0 +1,117 @@
+<section class="page form-page" aria-labelledby="form-title">
+  <a class="back-link" routerLink="/emprestimos">← Voltar para empréstimos</a>
+  <header>
+    <p class="eyebrow">Circulação</p>
+    <h1 id="form-title">Registrar empréstimo</h1>
+  </header>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">{{ error() }}</div>
+  }
+
+  @if (optionsError()) {
+    <div class="message message-error" role="alert">
+      <span>{{ optionsError() }}</span>
+      <button class="button" type="button" (click)="carregarOpcoes()">Tentar novamente</button>
+    </div>
+  }
+
+  @if (loadingOptions()) {
+    <p role="status">Carregando livros e leitores…</p>
+  } @else {
+    @if (livros().length === 0) {
+      <div class="message" role="status">
+        Nenhum livro com exemplares disponíveis. Cadastre um livro ou registre devoluções antes de
+        criar um novo empréstimo.
+      </div>
+    }
+    @if (leitores().length === 0) {
+      <div class="message" role="status">
+        Nenhum leitor ativo encontrado. Cadastre ou reative um leitor para registrar empréstimos.
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" noValidate>
+      <div class="form-grid">
+        <div class="field field-wide">
+          <label for="livroId">Livro <span aria-hidden="true">*</span></label>
+          <select
+            id="livroId"
+            formControlName="livroId"
+            [attr.aria-invalid]="campoInvalido('livroId')"
+          >
+            <option [ngValue]="null">Selecione um livro disponível</option>
+            @for (livro of livros(); track livro.id) {
+              <option [ngValue]="livro.id">
+                {{ livro.titulo }} — {{ livro.autor }} ({{ livro.quantidadeDisponivel }}
+                disponível(is))
+              </option>
+            }
+          </select>
+          @if (campoInvalido('livroId')) {
+            <small class="field-error">Selecione o livro.</small>
+          }
+        </div>
+
+        <div class="field field-wide">
+          <label for="leitorId">Leitor <span aria-hidden="true">*</span></label>
+          <select
+            id="leitorId"
+            formControlName="leitorId"
+            [attr.aria-invalid]="campoInvalido('leitorId')"
+          >
+            <option [ngValue]="null">Selecione um leitor ativo</option>
+            @for (leitor of leitores(); track leitor.id) {
+              <option [ngValue]="leitor.id">{{ leitor.nome }} — {{ leitor.email }}</option>
+            }
+          </select>
+          @if (campoInvalido('leitorId')) {
+            <small class="field-error">Selecione o leitor.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="dataEmprestimo">Data do empréstimo <span aria-hidden="true">*</span></label>
+          <input
+            id="dataEmprestimo"
+            type="date"
+            formControlName="dataEmprestimo"
+            [max]="hoje"
+            [attr.aria-invalid]="campoInvalido('dataEmprestimo')"
+          />
+          @if (campoInvalido('dataEmprestimo')) {
+            <small class="field-error">Informe a data do empréstimo.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="dataPrevistaDevolucao"
+            >Devolução prevista <span aria-hidden="true">*</span></label
+          >
+          <input
+            id="dataPrevistaDevolucao"
+            type="date"
+            formControlName="dataPrevistaDevolucao"
+            [min]="form.controls.dataEmprestimo.value ?? ''"
+            [attr.aria-invalid]="campoInvalido('dataPrevistaDevolucao')"
+          />
+          @if (campoInvalido('dataPrevistaDevolucao')) {
+            <small class="field-error">Informe a data prevista de devolução.</small>
+          }
+        </div>
+      </div>
+
+      <p class="form-hint">
+        Campos marcados com <span aria-hidden="true">*</span> são obrigatórios. Ao confirmar, um
+        exemplar é retirado da disponibilidade do livro.
+      </p>
+
+      <div class="form-actions">
+        <a class="button" routerLink="/emprestimos">Cancelar</a>
+        <button class="button button-primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Registrando…' : 'Registrar empréstimo' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

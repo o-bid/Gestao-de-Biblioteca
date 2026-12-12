@@ -1,0 +1,113 @@
+<section class="page" aria-labelledby="leitores-title">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Cadastro</p>
+      <h1 id="leitores-title">Leitores</h1>
+      <p class="subtitle">{{ totalElements() }} registro(s) encontrado(s)</p>
+    </div>
+    <a class="button button-primary" routerLink="/leitores/novo">Cadastrar leitor</a>
+  </header>
+
+  <form class="filters" [formGroup]="filtros" (ngSubmit)="aplicarFiltros()" role="search">
+    <div class="field">
+      <label for="busca">Busca</label>
+      <input
+        id="busca"
+        type="search"
+        formControlName="q"
+        placeholder="Nome, e-mail, telefone ou documento"
+        maxlength="255"
+      />
+    </div>
+    <div class="field">
+      <label for="ativo">Situação</label>
+      <select id="ativo" formControlName="ativo">
+        <option value="">Todos</option>
+        <option value="true">Ativos</option>
+        <option value="false">Inativos</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button class="button button-primary" type="submit">Filtrar</button>
+      <button class="button" type="button" (click)="limparFiltros()">Limpar</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">
+      <span>{{ error() }}</span>
+      <button class="button" type="button" (click)="carregar()">Tentar novamente</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="message" role="status">Carregando leitores…</p>
+  } @else if (leitores().length === 0 && !error()) {
+    <div class="empty-state">
+      <h2>Nenhum leitor encontrado</h2>
+      <p>Ajuste os filtros ou cadastre um novo leitor.</p>
+    </div>
+  } @else if (leitores().length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">Contato</th>
+            <th scope="col">Documento</th>
+            <th scope="col">Situação</th>
+            <th scope="col"><span class="sr-only">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (leitor of leitores(); track leitor.id) {
+            <tr>
+              <td>
+                <strong>{{ leitor.nome }}</strong>
+                <small>#{{ leitor.id }}</small>
+              </td>
+              <td>
+                {{ leitor.email }}
+                @if (leitor.telefone) {
+                  <small>{{ leitor.telefone }}</small>
+                }
+              </td>
+              <td>{{ leitor.documento || '—' }}</td>
+              <td>
+                <span class="badge" [class.badge-inactive]="!leitor.ativo">
+                  {{ leitor.ativo ? 'Ativo' : 'Inativo' }}
+                </span>
+              </td>
+              <td class="actions">
+                <a class="button" [routerLink]="['/leitores', 'editar', leitor.id]">Editar</a>
+                <button
+                  class="button button-danger"
+                  type="button"
+                  [disabled]="removingId() === leitor.id"
+                  (click)="remover(leitor)"
+                >
+                  {{ removingId() === leitor.id ? 'Removendo…' : 'Remover' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pagination" aria-label="Paginação de leitores">
+      <button class="button" type="button" [disabled]="page() === 0" (click)="paginaAnterior()">
+        Anterior
+      </button>
+      <span>Página {{ page() + 1 }} de {{ totalPages() || 1 }}</span>
+      <button
+        class="button"
+        type="button"
+        [disabled]="page() + 1 >= totalPages()"
+        (click)="paginaProxima()"
+      >
+        Próxima
+      </button>
+    </nav>
+  }
+</section>

@@ -1,0 +1,124 @@
+<section class="page" aria-labelledby="emprestimos-title">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Circulação</p>
+      <h1 id="emprestimos-title">Empréstimos</h1>
+      <p class="subtitle">{{ totalElements() }} registro(s) encontrado(s)</p>
+    </div>
+    <a class="button button-primary" routerLink="/emprestimos/novo">Registrar empréstimo</a>
+  </header>
+
+  <form class="filters" [formGroup]="filtros" (ngSubmit)="aplicarFiltros()" role="search">
+    <div class="field">
+      <label for="busca">Busca</label>
+      <input
+        id="busca"
+        type="search"
+        formControlName="q"
+        placeholder="Livro, autor, leitor ou e-mail"
+        maxlength="255"
+      />
+    </div>
+    <div class="field">
+      <label for="status">Situação</label>
+      <select id="status" formControlName="status">
+        <option value="">Todas</option>
+        <option value="ATIVO">Em andamento</option>
+        <option value="DEVOLVIDO">Devolvidos</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button class="button button-primary" type="submit">Filtrar</button>
+      <button class="button" type="button" (click)="limparFiltros()">Limpar</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">
+      <span>{{ error() }}</span>
+      <button class="button" type="button" (click)="carregar()">Tentar novamente</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="message" role="status">Carregando empréstimos…</p>
+  } @else if (emprestimos().length === 0 && !error()) {
+    <div class="empty-state">
+      <h2>Nenhum empréstimo encontrado</h2>
+      <p>Ajuste os filtros ou registre um novo empréstimo.</p>
+    </div>
+  } @else if (emprestimos().length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Livro</th>
+            <th scope="col">Leitor</th>
+            <th scope="col">Empréstimo</th>
+            <th scope="col">Prevista</th>
+            <th scope="col">Devolução</th>
+            <th scope="col">Situação</th>
+            <th scope="col"><span class="sr-only">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (emprestimo of emprestimos(); track emprestimo.id) {
+            <tr>
+              <td>
+                <strong>{{ emprestimo.livroTitulo }}</strong>
+                <small>{{ emprestimo.livroAutor }}</small>
+              </td>
+              <td>
+                {{ emprestimo.leitorNome }}
+                <small>{{ emprestimo.leitorEmail }}</small>
+              </td>
+              <td>{{ formatarData(emprestimo.dataEmprestimo) }}</td>
+              <td>{{ formatarData(emprestimo.dataPrevistaDevolucao) }}</td>
+              <td>{{ formatarData(emprestimo.dataDevolucao) }}</td>
+              <td>
+                @if (emprestimo.status === 'DEVOLVIDO') {
+                  <span class="badge">Devolvido</span>
+                } @else if (emprestimo.atrasado) {
+                  <span class="badge badge-late">
+                    Atrasado ({{ emprestimo.diasAtraso }} dia(s))
+                  </span>
+                } @else {
+                  <span class="badge badge-open">Em andamento</span>
+                }
+              </td>
+              <td class="actions">
+                @if (emprestimo.status === 'ATIVO') {
+                  <button
+                    class="button button-primary"
+                    type="button"
+                    [disabled]="returningId() === emprestimo.id"
+                    (click)="devolver(emprestimo)"
+                  >
+                    {{ returningId() === emprestimo.id ? 'Registrando…' : 'Devolver' }}
+                  </button>
+                } @else {
+                  <span class="muted">—</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pagination" aria-label="Paginação de empréstimos">
+      <button class="button" type="button" [disabled]="page() === 0" (click)="paginaAnterior()">
+        Anterior
+      </button>
+      <span>Página {{ page() + 1 }} de {{ totalPages() || 1 }}</span>
+      <button
+        class="button"
+        type="button"
+        [disabled]="page() + 1 >= totalPages()"
+        (click)="paginaProxima()"
+      >
+        Próxima
+      </button>
+    </nav>
+  }
+</section>
