@@ -1,0 +1,108 @@
+<section class="page" aria-labelledby="livros-title">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Acervo</p>
+      <h1 id="livros-title">Livros</h1>
+      <p class="subtitle">{{ totalElements() }} registro(s) encontrado(s)</p>
+    </div>
+    <a class="button button-primary" routerLink="/livros/novo">Cadastrar livro</a>
+  </header>
+
+  <form class="filters" [formGroup]="filtros" (ngSubmit)="aplicarFiltros()" role="search">
+    <div class="field">
+      <label for="busca">Busca</label>
+      <input
+        id="busca"
+        type="search"
+        formControlName="q"
+        placeholder="Título, autor, ISBN, editora ou categoria"
+        maxlength="255"
+      />
+    </div>
+    <div class="field">
+      <label for="categoria">Categoria</label>
+      <input id="categoria" type="text" formControlName="categoria" maxlength="100" />
+    </div>
+    <div class="filter-actions">
+      <button class="button button-primary" type="submit">Filtrar</button>
+      <button class="button" type="button" (click)="limparFiltros()">Limpar</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">
+      <span>{{ error() }}</span>
+      <button class="button" type="button" (click)="carregar()">Tentar novamente</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="message" role="status">Carregando livros…</p>
+  } @else if (livros().length === 0 && !error()) {
+    <div class="empty-state">
+      <h2>Nenhum livro encontrado</h2>
+      <p>Ajuste os filtros ou cadastre um novo livro.</p>
+    </div>
+  } @else if (livros().length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Título</th>
+            <th scope="col">Autor</th>
+            <th scope="col">ISBN</th>
+            <th scope="col">Categoria</th>
+            <th scope="col">Disponibilidade</th>
+            <th scope="col"><span class="sr-only">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (livro of livros(); track livro.id) {
+            <tr>
+              <td>
+                <strong>{{ livro.titulo }}</strong>
+                @if (livro.editora) {
+                  <small>{{ livro.editora }}</small>
+                }
+              </td>
+              <td>{{ livro.autor }}</td>
+              <td>{{ livro.isbn || '—' }}</td>
+              <td>{{ livro.categoria || '—' }}</td>
+              <td>
+                <span [class.unavailable]="livro.quantidadeDisponivel === 0">
+                  {{ livro.quantidadeDisponivel }} / {{ livro.quantidadeTotal }}
+                </span>
+              </td>
+              <td class="actions">
+                <a class="button" [routerLink]="['/livros', 'editar', livro.id]">Editar</a>
+                <button
+                  class="button button-danger"
+                  type="button"
+                  [disabled]="removingId() === livro.id"
+                  (click)="remover(livro)"
+                >
+                  {{ removingId() === livro.id ? 'Removendo…' : 'Remover' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pagination" aria-label="Paginação de livros">
+      <button class="button" type="button" [disabled]="page() === 0" (click)="paginaAnterior()">
+        Anterior
+      </button>
+      <span>Página {{ page() + 1 }} de {{ totalPages() || 1 }}</span>
+      <button
+        class="button"
+        type="button"
+        [disabled]="page() + 1 >= totalPages()"
+        (click)="paginaProxima()"
+      >
+        Próxima
+      </button>
+    </nav>
+  }
+</section>
