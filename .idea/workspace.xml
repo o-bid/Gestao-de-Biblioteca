@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 09 / Atualizando sistema" />
+    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 10 / Atualizando sistema" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -53,7 +53,7 @@
     "agentbridge.globalDefaults.synced.tool-permissions": "-:e3b0c44298fc1c149afbf4c8",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "frontend",
+    "git-widget-placeholder": "#5 on frontend",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
