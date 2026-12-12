@@ -1,178 +1,64 @@
-# 📚 Sistema de Gerenciamento de Biblioteca
+# Backend — Biblioteca / Blumenau
 
-![Java](https://img.shields.io/badge/Java-17+-orange?style=for-the-badge&logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-green?style=for-the-badge&logo=springboot)
-![Angular](https://img.shields.io/badge/Angular-17+-red?style=for-the-badge&logo=angular)
-![Docker](https://img.shields.io/badge/Docker-Enabled-blue?style=for-the-badge&logo=docker)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+API Spring Boot + MySQL para acervo, leitores e circulação (empréstimo/devolução). Consulte o [README principal](../README.md).
 
-O **Sistema de Gerenciamento de Biblioteca** é uma aplicação Fullstack desenvolvida para facilitar a administração e o controle do acervo de bibliotecas. A solução conta com um ecossistema completo que engloba rotas RESTful no backend, interface moderna no frontend e suporte a contêineres Docker.
+## Comandos
 
----
-
-## 📌 Sumário
-
-- [Visão Geral](#-visão-geral)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
-    - [Backend](#backend)
-    - [Frontend](#frontend)
-    - [DevOps \& Ferramentas](#devops--ferramentas)
-- [Arquitetura do Projeto](#-arquitetura-do-projeto)
-- [Instalação e Execução](#-instalação-e-execução)
-    - [Pré-requisitos](#pré-requisitos)
-    - [Rodando com Docker Compose (Recomendado)](#rodando-com-docker-compose-recomendado)
-    - [Execução Manual](#execução-manual)
-- [Endpoints da API](#-endpoints-da-api)
-- [Contribuição](#-contribuição)
-- [Licença](#-licença)
-
----
-
-## 🧐 Visão Geral
-
-O projeto automatiza fluxos essenciais de uma biblioteca, tais como:
-- Cadastro, listagem, atualização e remoção de acervo de livros.
-- Organização em arquitetura em camadas (Controller, Service, Repository, DTO/Mapper).
-- Interface de usuário responsiva desenvolvida em Angular.
-- Padronização de ambiente de desenvolvimento utilizando Docker.
-
----
-
-## 🛠 Tecnologias Utilizadas
-
-### Backend
-- **Java 17+**
-- **Spring Boot 3** (Spring Web, Spring Data JPA)
-- **Maven** (Gerenciamento de dependências)
-- **Lombok / MapStruct** (Mapeamento de modelos e DTOs)
-
-### Frontend
-- **Angular 17+**
-- **TypeScript**
-- **HTML5 / CSS3**
-- **Angular CLI**
-
-### DevOps & Ferramentas
-- **Docker** & **Docker Compose**
-- **Git** (Controle de versão)
-
----
-
-## 📂 Arquitetura do Projeto
-
-```text
-Gerenciamento-de-Biblioteca/
-│
-├── backend/                             # API Spring Boot
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/gerenciamento/biblioteca/blumenau/
-│   │   │   │   ├── controller/          # Endpoints da REST API
-│   │   │   │   ├── service/             # Regras de negócio
-│   │   │   │   ├── repository/          # Acesso ao banco de dados
-│   │   │   │   ├── model/               # Entidades JPA
-│   │   │   │   └── mapper/              # Mapeamento DTO <-> Entity
-│   │   │   └── resources/
-│   │   │       └── application.properties
-│   ├── Dockerfile
-│   └── docker-compose.yml
-│
-└── frontend/                            # Aplicação Angular
-    └── biblioteca/
-        ├── src/
-        │   ├── app/                     # Componentes e rotas
-        │   ├── assets/                  # Arquivos estáticos
-        │   └── styles.css               # Estilos globais
-        ├── angular.json
-        └── package.json
+```powershell
+.\mvnw.cmd test
+.\mvnw.cmd -Dtest="BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest" test
+.\mvnw.cmd spring-boot:run
+.\mvnw.cmd -DskipTests compile
 ```
 
----
+Requer JDK 21 e variáveis `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`; `SERVER_PORT` opcional (padrão 8083).
 
-## 🚀 Instalação e Execução
+> No Spring Boot 4 o Flyway só é auto-configurado se `spring-boot-starter-flyway` estiver no classpath. O `pom.xml` já inclui esse starter e `flyway-mysql`.
 
-### Pré-requisitos
+## Endpoints
 
-Certifique-se de ter instalado em sua máquina:
-- [JDK 17+](https://www.oracle.com/java/technologies/downloads/)
-- [Node.js](https://nodejs.org/) (v18 ou superior) e npm
-- [Angular CLI](https://angular.io/cli) (`npm install -g @angular/cli`)
-- [Docker](https://www.docker.com/) e Docker Compose (opcional para execução conteinerizada)
+```http
+# Livros
+GET    /api/biblioteca
+GET    /api/biblioteca/{id}
+POST   /api/biblioteca
+PUT    /api/biblioteca/{id}
+DELETE /api/biblioteca/{id}
 
----
+# Leitores
+GET    /api/leitores
+GET    /api/leitores/{id}
+POST   /api/leitores
+PUT    /api/leitores/{id}
+DELETE /api/leitores/{id}
 
-### Rodando com Docker Compose (Recomendado)
-
-Na raiz do diretório `backend/`, execute o comando abaixo para subir o ambiente completo:
-
-```bash
-cd backend
-docker-compose up -d --build
+# Empréstimos
+GET    /api/emprestimos
+GET    /api/emprestimos/{id}
+POST   /api/emprestimos
+POST   /api/emprestimos/{id}/devolucao
 ```
 
-O backend estará acessível em `http://localhost:8080`.
+As listagens aceitam `page`, `size`, `sort` e `q`. Livros aceitam `categoria`; leitores, `ativo`; empréstimos, `status`. Flyway `V1__create_livros.sql` e `V2__create_leitores_e_emprestimos.sql`; `spring.jpa.hibernate.ddl-auto=validate`.
 
----
+## Docker Compose
 
-### Execução Manual
-
-#### 1. Backend (Spring Boot)
-
-```bash
-# Entre na pasta do backend
-cd backend
-
-# Execute a aplicação usando o Maven Wrapper
-./mvnw spring-boot:run
+```powershell
+docker compose --env-file ../.env up -d --build
 ```
 
-*Para Windows, utilize `mvnw.cmd spring-boot:run`.*
+Requer Docker daemon. Banco `mysql:3306`, porta host `3308`; backend na porta publicada `BACKEND_PORT` (internamente `8083`). O `.env` da raiz define usuário/senha da aplicação e senha root separada.
 
-A API iniciará no endereço: `http://localhost:8080`.
+Se a `8083` estiver ocupada, use por exemplo:
 
-#### 2. Frontend (Angular)
-
-```bash
-# Entre na pasta do frontend
-cd frontend/biblioteca
-
-# Instale as dependências
-npm install
-
-# Inicie o servidor de desenvolvimento
-ng serve
+```dotenv
+BACKEND_PORT=8084
+FRONTEND_PORT=4201
 ```
 
-Navegue até `http://localhost:4200/` no seu navegador.
+```powershell
+docker compose --env-file ../.env up -d --build
+docker compose --env-file ../.env ps
+```
 
----
-
-## 📌 Endpoints da API
-
-Abaixo estão listados os endpoints principais mantidos pelo `BibliotecaController`:
-
-| Método | Endpoint | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/api/biblioteca` | Lista todos os livros cadastrados |
-| `GET` | `/api/biblioteca/{id}` | Busca um livro por ID |
-| `POST` | `/api/biblioteca` | Cadastra um novo livro |
-| `PUT` | `/api/biblioteca/{id}` | Atualiza os dados de um livro existente |
-| `DELETE` | `/api/biblioteca/{id}` | Remove um livro do acervo |
-
----
-
-## 🤝 Contribuição
-
-Contribuições são sempre bem-vindas! Para contribuir:
-
-1. Faça um **Fork** do projeto.
-2. Crie uma **Branch** para sua feature (`git checkout -b feature/NovaFeature`).
-3. Faça os **Commits** (`git commit -m 'Adiciona nova feature'`).
-4. Envie a Branch (`git push origin feature/NovaFeature`).
-5. Abra um **Pull Request**.
-
----
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Não use `--remove-orphans` neste projeto sem revisar: o nome do projeto Compose é derivado da pasta `backend` e pode coincidir com outro projeto.
