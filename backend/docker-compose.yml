@@ -5,7 +5,9 @@ services:
     container_name: blumenau-mysql
     environment:
       MYSQL_DATABASE: biblioteca
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME:-biblioteca}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Defina MYSQL_ROOT_PASSWORD no arquivo .env}
     ports:
       - "3308:3306"
     volumes:
@@ -22,9 +24,10 @@ services:
     container_name: blumenau_backend
     environment:
       DB_URL: jdbc:mysql://mysql:3306/biblioteca
-      DB_USERNAME: root
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_USERNAME: ${DB_USERNAME:-biblioteca}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
       SERVER_PORT: 8083
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:4200,http://localhost:4201}
     ports:
       - "${BACKEND_PORT:-8083}:8083"
     depends_on:
@@ -35,9 +38,11 @@ services:
     build: ../frontend
     container_name: blumenau_frontend
     ports:
-      - "4200:80"
+      - "${FRONTEND_PORT:-4200}:80"
     depends_on:
       - backend
 
 volumes:
   blumenau_mysql_data:
+    # Nome explícito e configurável: permite usar um volume novo sem apagar o antigo.
+    name: ${MYSQL_VOLUME:-biblioteca_mysql_data}

@@ -21,7 +21,7 @@ Aplicação full-stack para gerenciamento de acervo, com **Spring Boot + Java + 
 - Angular standalone + lazy loading + reactive forms + signals.
 - Lista responsiva com busca, categoria, paginação, editar, remover e confirmação.
 - Formulário de criação/edição com validação, mensagens, loading/error, cancelar e acessibilidade básica.
-- Service HTTP `/api/biblioteca`; proxy local `/api` → `http://localhost:8083` por padrão, configurável por `BACKEND_PORT`.
+- Service HTTP `/api/biblioteca`; proxy local lê `BACKEND_PORT` do `.env` (padrão `8083`).
 - Docker multi-stage + Nginx; SPA fallback `/index.html`; proxy `/api/` → backend.
 - App shell, navegação, tema claro/escuro baseado em `prefers-color-scheme`, `pt-BR`.
 
@@ -89,30 +89,46 @@ Variáveis usadas:
 | Variável | Finalidade | Exemplo local |
 |---|---|---|
 | `DB_URL` | JDBC URL do Spring | `jdbc:mysql://localhost:3308/biblioteca` |
-| `DB_USERNAME` | usuário MySQL | `root` (dev; prefira usuário restrito) |
-| `DB_PASSWORD` | senha MySQL / root no Compose atual | valor local forte |
-| `SERVER_PORT` | porta backend | `8083` |
-| `BACKEND_PORT` | porta publicada no Compose + proxy local | `8083`; use `8084` se `8083` estiver ocupada |
-| `CORS_ALLOWED_ORIGINS` | origens permitidas | `http://localhost:4200` |
+| `DB_USERNAME` | usuário da aplicação no MySQL | `biblioteca` |
+| `DB_PASSWORD` | senha do usuário da aplicação | valor local forte |
+| `SERVER_PORT` | porta interna do backend Spring | `8083` |
+| `BACKEND_PORT` | porta do backend publicada no Compose + destino do proxy local | `8083`; use outra se estiver ocupada |
+| `FRONTEND_PORT` | porta do frontend publicado no Compose | `4200` |
+| `MYSQL_ROOT_PASSWORD` | senha root do MySQL (usuário separado da aplicação) | valor local forte |
+| `MYSQL_VOLUME` | nome do volume do MySQL | `biblioteca_mysql_data` |
+| `CORS_ALLOWED_ORIGINS` | origens permitidas | `http://localhost:4200,http://localhost:4201` |
 
-No Compose atual, `MYSQL_ROOT_PASSWORD` no `.env.example` é **documentação de migração, não uma variável lida**; a senha root efetiva vem de `DB_PASSWORD`. Evolua para usuário da aplicação + `MYSQL_USER`/`MYSQL_PASSWORD` + `MYSQL_ROOT_PASSWORD` separados.
+O Compose cria o usuário da aplicação (`DB_USERNAME`) com acesso ao banco `biblioteca`; o backend não conecta mais como `root`. Se você já tem um volume MySQL antigo com outra senha, defina `MYSQL_VOLUME` com um nome novo para iniciar um banco limpo **sem apagar o volume antigo**.
 
-No Docker, `DB_URL` interno deve apontar para `jdbc:mysql://mysql:3306/biblioteca`, não `localhost`. O Compose já define isso. Banco MySQL local exposto em `localhost:3308`; backend em `localhost:8083`; frontend em `localhost:4200`.
+No Docker, `DB_URL` interno deve apontar para `jdbc:mysql://mysql:3306/biblioteca`, não `localhost`. O Compose já define isso. Banco MySQL exposto em `localhost:3308`; backend em `localhost:${BACKEND_PORT}`; frontend em `localhost:${FRONTEND_PORT}`.
+
+> O nome do projeto Compose é derivado da pasta `backend`. Se outro projeto na máquina também usa uma pasta `backend`, o `docker compose` pode listar containers alheios como *orphans*. **Nunca use `--remove-orphans` aqui**, pois isso pode remover containers de outro projeto.
 
 ## Execução com Docker Compose
 
 ```powershell
+Copy-Item .env.example .env    # se ainda não existir
+# edite o .env: DB_PASSWORD, MYSQL_ROOT_PASSWORD, BACKEND_PORT, FRONTEND_PORT
+
 cd backend
 docker compose --env-file ../.env up -d --build
 ```
 
+Com `.env` de exemplo, o frontend fica em `http://localhost:4200`. Se a `4200` ou a `8083` já estiverem ocupadas por outro projeto, troque `FRONTEND_PORT` e `BACKEND_PORT` no `.env`. Exemplo já testado nesta máquina:
+
+```dotenv
+BACKEND_PORT=8084
+FRONTEND_PORT=4201
+```
+
 - Banco: `mysql:3306` dentro da rede; `localhost:3308` no host.
-- Backend: `http://localhost:8083`.
-- Frontend: `http://localhost:4200`.
+- Backend: `http://localhost:${BACKEND_PORT}`.
+- Frontend: `http://localhost:${FRONTEND_PORT}` (Nginx encaminha `/api` para `backend:8083` dentro da rede).
 - Flyway aplica `V1__create_livros.sql` em banco novo; banco já criado com `ddl-auto=update` precisa ter schema reconciliado antes de `validate`.
 - Healthcheck MySQL + `depends_on` espera disponibilidade.
 - Logs: `docker compose logs -f backend mysql`.
-- Parar sem apagar dados: `docker compose down`. **Não use `down -v`** sem backup/confirmação, pois apaga volume e dados.
+- Parar sem apagar dados: `docker compose down`. **Não use `down -v`** sem backup/confirmação, pois apaga o volume e os dados.
+- Para recriar o banco do zero, prefira mudar `MYSQL_VOLUME` no `.env`; o volume antigo permanece intacto.
 
 ## Execução manual
 
@@ -125,6 +141,8 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
+Se `8083` estiver ocupada, defina `$env:SERVER_PORT="8084"` e mantenha `BACKEND_PORT=8084` no `.env` para o proxy do frontend. O `.env` da raiz é lido pelo Compose e pelo proxy; para o backend local, exporte as variáveis no terminal ou crie `backend/.env`.
+
 ### Frontend
 
 ```powershell
@@ -133,7 +151,9 @@ npm ci
 npm start
 ```
 
-Abra `http://localhost:4200`. O proxy encaminha `/api` a `http://localhost:8083`. `npm start` executa `ng serve --proxy-config proxy.conf.js`.
+Abra `http://localhost:4200`. O proxy encaminha `/api` para `http://localhost:${BACKEND_PORT}`, lendo o `.env` da raiz. `npm start` executa `ng serve --proxy-config proxy.conf.js`.
+
+Se o frontend estiver em Docker (`FRONTEND_PORT`) e você também quiser usar o `ng serve`, use portas diferentes para não conflitar. O `ng serve` continua apontando para o backend publicado (`BACKEND_PORT`).
 
 ## API
 
@@ -184,7 +204,7 @@ npm test -- --watch=false
 npm run build
 ```
 
-Checks feitos no scaffold/MVP: backend `BibliotecaServiceTest`; backend compile; frontend testes; frontend production build. **Testcontainers + integração MySQL, testes de API, e2e e verificação Docker não foram executados porque Docker daemon/MySQL não estão disponíveis.** Não remova `BlumenauApplicationTests` sem substituir; `contextLoads` exige banco em `mvn test`, ou deve rodar em perfil test isolado.
+Checks feitos: backend `BibliotecaServiceTest`; backend compile; frontend testes; frontend production build; **Docker Compose com MySQL 8.4 + Flyway + backend + Nginx**, incluindo `POST/GET/PUT/DELETE` reais e proxy do frontend. Testcontainers e e2e automatizados continuam pendentes. Não remova `BlumenauApplicationTests` sem substituir; `contextLoads` exige banco em `mvn test`, ou deve rodar em perfil test isolado.
 
 ## Segurança e produção
 

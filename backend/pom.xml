@@ -54,10 +54,11 @@
 			<artifactId>spring-boot-starter-validation</artifactId>
 		</dependency>
 
-		<!-- Versionamento de schema -->
+		<!-- Versionamento de schema. No Spring Boot 4 a autoconfiguração do Flyway
+		     fica no módulo spring-boot-flyway, trazido pelo starter abaixo. -->
 		<dependency>
-			<groupId>org.flywaydb</groupId>
-			<artifactId>flyway-core</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.flywaydb</groupId>
