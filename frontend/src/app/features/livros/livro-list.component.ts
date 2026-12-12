@@ -4,7 +4,7 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Livro } from './livro.model';
 import { LivroService } from './livro.service';
-import { mensagemErro } from './mensagem-erro';
+import { mensagemErro } from '../../shared/mensagem-erro';
 
 @Component({
   selector: 'app-livro-list',

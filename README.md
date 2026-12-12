@@ -1,8 +1,8 @@
 # 📚 Sistema de Gerenciamento de Biblioteca
 
-Aplicação full-stack para gerenciamento de acervo, com **Spring Boot + Java + MySQL** no backend e **Angular** no frontend.
+Aplicação full-stack para gerenciamento de biblioteca, com **Spring Boot + Java + MySQL** no backend e **Angular** no frontend.
 
-O escopo atual é um **MVP de CRUD de livros**. Empréstimos, reservas, multas, autenticação e relatórios ainda são próximos passos.
+O escopo atual cobre o **acervo de livros**, o **cadastro de leitores** e a **circulação básica** (empréstimo e devolução). Reservas, multas, renovação, autenticação e relatórios ainda são próximos passos.
 
 ---
 
@@ -12,7 +12,7 @@ O escopo atual é um **MVP de CRUD de livros**. Empréstimos, reservas, multas, 
 - [Tecnologias](#tecnologias)
 - [Estrutura](#estrutura)
 - [Pré-requisitos](#pré-requisitos)
-- [Configuração do `.env`](#configuração-do-env)
+- [Configuração do ambiente](#configuração-do-ambiente)
 - [Execução com Docker](#execução-com-docker)
 - [Execução manual](#execução-manual)
 - [Banco de dados e Flyway](#banco-de-dados-e-flyway)
@@ -28,9 +28,11 @@ O escopo atual é um **MVP de CRUD de livros**. Empréstimos, reservas, multas, 
 
 ### Backend
 
-- API REST em `/api/biblioteca`.
+- API REST em `/api/biblioteca`, `/api/leitores` e `/api/emprestimos`.
 - CRUD de livros: criar, listar, buscar, atualizar e remover.
-- Paginação, ordenação, busca por título/autor/ISBN/editora/categoria e filtro por categoria.
+- CRUD de leitores com nome, e-mail, telefone, documento e situação (ativo/inativo); e-mail e documento únicos.
+- Circulação: registro de empréstimo, consulta e devolução, com status `ATIVO`/`DEVOLVIDO`.
+- Paginação, ordenação, busca textual e filtros por categoria, situação do leitor e status do empréstimo.
 - Validação de entrada com Jakarta Validation.
 - DTOs separados da entidade, mapper, service transacional e repository JPA.
 - Erros padronizados com `ProblemDetail`: `400`, `404`, `409` e `500`.
@@ -39,16 +41,25 @@ O escopo atual é um **MVP de CRUD de livros**. Empréstimos, reservas, multas, 
   - redução do total preserva exemplares já emprestados;
   - disponibilidade não pode exceder o total;
   - ISBN normalizado e único quando informado.
+- Regras de circulação:
+  - apenas leitor ativo e livro com exemplar disponível podem receber empréstimo;
+  - o mesmo leitor não pode ter dois empréstimos ativos do mesmo livro;
+  - o empréstimo baixa `quantidadeDisponivel` e a devolução restaura;
+  - a data do empréstimo não pode ser futura e a devolução prevista não pode ser anterior;
+  - atraso e dias de atraso são calculados na resposta;
+  - livro ou leitor com histórico de empréstimo não pode ser excluído (preserva o histórico).
 - Controle de concorrência com `@Version` e `open-in-view=false`.
-- Migration **Flyway** `V1__create_livros.sql`.
+- Migrations **Flyway** `V1__create_livros.sql` e `V2__create_leitores_e_emprestimos.sql`.
 - CORS configurável por `CORS_ALLOWED_ORIGINS`.
 - Usuário MySQL da aplicação separado do `root` no Docker Compose.
 
 ### Frontend
 
 - Angular standalone com lazy loading, reactive forms e signals.
-- Lista responsiva com busca, filtro por categoria, paginação, editar e remover com confirmação.
-- Formulário de criação/edição com validação e mensagens de erro do backend.
+- Acervo: lista responsiva com busca, filtro por categoria, paginação, editar e remover com confirmação.
+- Leitores: lista com busca e filtro por situação; formulário de criação/edição com validação, contato e documento.
+- Empréstimos: lista com busca e filtro por status, indicação de atraso e ação de devolução; formulário com seleção de livro disponível e leitor ativo.
+- Formulários com validação e mensagens de erro do backend.
 - Estados de loading, vazio e erro, com opção de tentar novamente.
 - Proxy local `/api` configurável por `BACKEND_PORT`.
 - Docker multi-stage + Nginx, com fallback de SPA e proxy `/api/` para o backend.
@@ -85,7 +96,9 @@ Gerenciamento-de-Biblioteca-backend/
 │   │   ├── repository/
 │   │   └── service/
 │   ├── src/main/resources/
-│   │   ├── db/migration/V1__create_livros.sql
+│   │   ├── db/migration/
+│   │   │   ├── V1__create_livros.sql
+│   │   │   └── V2__create_leitores_e_emprestimos.sql
 │   │   └── application.properties
 │   ├── src/test/java/...
 │   ├── Dockerfile
@@ -93,6 +106,9 @@ Gerenciamento-de-Biblioteca-backend/
 │   └── pom.xml
 ├── frontend/
 │   ├── src/app/features/livros/
+│   ├── src/app/features/leitores/
+│   ├── src/app/features/emprestimos/
+│   ├── src/app/shared/
 │   ├── src/app/...
 │   ├── Dockerfile
 │   ├── nginx.conf
@@ -246,13 +262,15 @@ O proxy lê `BACKEND_PORT` do `.env` da raiz e encaminha `/api` para `http://loc
 
 ## Banco de dados e Flyway
 
-A migration fica em:
+As migrations ficam em:
 
 ```text
-backend/src/main/resources/db/migration/V1__create_livros.sql
+backend/src/main/resources/db/migration/
+├── V1__create_livros.sql
+└── V2__create_leitores_e_emprestimos.sql
 ```
 
-Ela cria a tabela `livros` com:
+`V1__create_livros.sql` cria a tabela `livros` com:
 
 - `InnoDB`, `utf8mb4` e `utf8mb4_unicode_ci`;
 - chave primária;
@@ -261,6 +279,12 @@ Ela cria a tabela `livros` com:
 - auditoria `criado_em` / `atualizado_em`;
 - coluna `versao` para optimistic locking;
 - índices para título, autor, categoria, editora, disponibilidade e ISBN.
+
+`V2__create_leitores_e_emprestimos.sql` cria:
+
+- `leitores`, com `UNIQUE` em `email` e `documento`, situação `ativo` e índices por nome/situação;
+- `emprestimos`, com FKs para `livros` e `leitores`, datas, status, `CHECK` de consistência e índices para status, livro, leitor e data;
+- `ON DELETE RESTRICT`, para impedir a exclusão de livro ou leitor que possua histórico.
 
 Configuração relevante:
 
@@ -273,11 +297,13 @@ spring.flyway.enabled=true
 
 > **Spring Boot 4:** a auto-configuração do Flyway não vem apenas com `flyway-core`. O `pom.xml` inclui `spring-boot-starter-flyway` e `flyway-mysql`. Sem o starter, o Flyway não roda e o Hibernate falha com `Schema validation: missing table [livros]`.
 
-Em um banco novo, o Flyway aplica a `V1` automaticamente na primeira inicialização. Em um banco já existente, reconcilie o schema antes de usar `validate`; não apague volumes sem backup.
+Em um banco novo, o Flyway aplica `V1` e `V2` automaticamente na primeira inicialização. Em um banco já existente, reconcile o schema antes de usar `validate`; não apague volumes sem backup.
 
 ---
 
 ## API
+
+### Livros
 
 Base: `/api/biblioteca`
 
@@ -289,7 +315,7 @@ PUT    /api/biblioteca/{id}
 DELETE /api/biblioteca/{id}
 ```
 
-### Corpo de criação/atualização
+Corpo de criação/atualização:
 
 ```json
 {
@@ -305,8 +331,6 @@ DELETE /api/biblioteca/{id}
 
 A resposta inclui `id`, os campos acima, `quantidadeDisponivel`, `criadoEm`, `atualizadoEm` e `versao`.
 
-### Parâmetros da listagem
-
 | Parâmetro | Descrição |
 |---|---|
 | `page` | página, começando em `0` |
@@ -317,15 +341,74 @@ A resposta inclui `id`, os campos acima, `quantidadeDisponivel`, `criadoEm`, `at
 
 A ordenação usa uma whitelist no service. `quantidadeDisponivel` é controlada pela aplicação e não é recebida livremente no request.
 
+### Leitores
+
+Base: `/api/leitores`
+
+```http
+GET    /api/leitores?page=0&size=20&sort=nome,asc&q=...&ativo=true
+GET    /api/leitores/{id}
+POST   /api/leitores
+PUT    /api/leitores/{id}
+DELETE /api/leitores/{id}
+```
+
+Corpo de criação/atualização:
+
+```json
+{
+  "nome": "Ana Silva",
+  "email": "ana@example.com",
+  "telefone": "(47) 99999-0000",
+  "documento": "123.456.789-00",
+  "ativo": true
+}
+```
+
+- `nome` e `email` são obrigatórios; `email` é validado e normalizado para minúsculas.
+- `documento` é normalizado (somente letras/números, maiúsculas) e é único quando informado.
+- `ativo` é opcional no `POST` (padrão `true`); leitores inativos não podem receber empréstimos.
+- `q` busca em nome, e-mail, telefone e documento; `ativo` filtra por situação.
+- A exclusão é bloqueada com `409` se o leitor possuir histórico de empréstimos.
+
+### Empréstimos
+
+Base: `/api/emprestimos`
+
+```http
+GET  /api/emprestimos?page=0&size=20&sort=dataEmprestimo,desc&q=...&status=ATIVO
+GET  /api/emprestimos/{id}
+POST /api/emprestimos
+POST /api/emprestimos/{id}/devolucao
+```
+
+Corpo de criação:
+
+```json
+{
+  "livroId": 1,
+  "leitorId": 1,
+  "dataEmprestimo": "2026-12-12",
+  "dataPrevistaDevolucao": "2026-12-19"
+}
+```
+
+- `dataEmprestimo` é opcional (padrão: hoje) e não pode ser futura.
+- `dataPrevistaDevolucao` é obrigatória e não pode ser anterior ao empréstimo.
+- A criação baixa um exemplar de `quantidadeDisponivel`; a devolução restaura.
+- `status` aceita `ATIVO` ou `DEVOLVIDO`; `q` busca no título/autor do livro e no nome/e-mail do leitor.
+- A resposta inclui dados resumidos do livro e do leitor, datas, status, `atrasado`, `diasAtraso`, auditoria e `versao`.
+
 ### Códigos de resposta
 
 | Operação | Sucesso | Erros possíveis |
 |---|---|---|
-| `POST` | `201` + `Location` | `400`, `409` |
+| `POST` | `201` + `Location` | `400`, `404`, `409` |
 | `GET` lista | `200` | `400` |
 | `GET` por id | `200` | `404` |
 | `PUT` | `200` | `400`, `404`, `409` |
 | `DELETE` | `204` | `404`, `409` |
+| `POST /{id}/devolucao` | `200` | `404`, `409` |
 
 Erros usam `ProblemDetail`; erros de validação incluem `fieldErrors`.
 
@@ -337,11 +420,11 @@ Erros usam `ProblemDetail`; erros de validação incluem `fieldErrors`.
 
 ```powershell
 cd backend
-.\mvnw.cmd -Dtest=BibliotecaServiceTest test
+.\mvnw.cmd -Dtest="BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest" test
 .\mvnw.cmd -DskipTests compile
 ```
 
-Resultado atual: **4 testes, 0 falhas** (`BibliotecaServiceTest`).
+Resultado atual: **15 testes, 0 falhas** (`BibliotecaServiceTest`, `LeitorServiceTest` e `EmprestimoServiceTest`).
 
 O `.\mvnw.cmd test` completo inclui `BlumenauApplicationTests.contextLoads`, que exige MySQL disponível. Rode-o com o banco ativo ou em um perfil de teste isolado.
 
@@ -361,10 +444,11 @@ Resultado atual: **2 testes, 0 falhas**; build de produção em `dist/biblioteca
 Verificado nesta configuração:
 
 - MySQL 8.4 saudável;
-- Flyway aplicando `V1__create_livros.sql`;
+- Flyway aplicando `V1__create_livros.sql` e `V2__create_leitores_e_emprestimos.sql`;
 - backend iniciando com `ddl-auto=validate`;
 - Nginx servindo o Angular e encaminhando `/api/`;
 - `POST`, `GET`, `PUT` e `DELETE` reais contra o banco;
+- fluxo real de leitor e empréstimo: criação de leitor, empréstimo, baixa de disponibilidade, bloqueio de duplicidade (`409`), devolução e restauração da disponibilidade;
 - proxy do frontend retornando `200`.
 
 Testcontainers, testes automatizados de integração da API e e2e ainda não estão implementados.
@@ -453,9 +537,9 @@ O `ng serve` ou outro frontend pode estar rodando. Pare o processo ou use `FRONT
 ## Próximos passos
 
 1. **Obra vs exemplar**: tabelas `obras` e `exemplares`, código de barras/QR, localização, condição, autores, editoras, categorias e capas.
-2. **Leitores**: cadastro, tipos, status, contato, limites, suspensão e LGPD.
-3. **Circulação**: empréstimo, devolução, prazo, renovação, atraso, multa, perda/dano e histórico.
-4. **Reservas**: fila, prioridade, prazo de retirada, expiração e notificações.
+2. **Leitores avançado**: tipos, limites por tipo, suspensão, consentimento e retenção LGPD.
+3. **Circulação avançada**: renovação, multa automática por atraso, perda/dano, notificações e histórico detalhado.
+4. **Reservas**: fila, prioridade, prazo de retirada, expiração, disponibilidade futura e notificações.
 5. **Operação**: inventário, entrada/baixa, relatórios, dashboard, auditoria e exportação.
 6. **Segurança**: autenticação, roles `MEMBER/LIBRARIAN/ADMIN`, autorização por endpoint/objeto e auditoria.
 7. **Qualidade**: Testcontainers, testes de integração da API, e2e e pipeline CI.

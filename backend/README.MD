@@ -1,11 +1,12 @@
 # Backend — Biblioteca / Blumenau
 
-API Spring Boot + MySQL para CRUD de acervo. Consulte o [README principal](../README.md).
+API Spring Boot + MySQL para acervo, leitores e circulação (empréstimo/devolução). Consulte o [README principal](../README.md).
 
 ## Comandos
 
 ```powershell
 .\mvnw.cmd test
+.\mvnw.cmd -Dtest="BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest" test
 .\mvnw.cmd spring-boot:run
 .\mvnw.cmd -DskipTests compile
 ```
@@ -17,14 +18,28 @@ Requer JDK 21 e variáveis `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`; `SERVER_PORT`
 ## Endpoints
 
 ```http
+# Livros
 GET    /api/biblioteca
 GET    /api/biblioteca/{id}
 POST   /api/biblioteca
 PUT    /api/biblioteca/{id}
 DELETE /api/biblioteca/{id}
+
+# Leitores
+GET    /api/leitores
+GET    /api/leitores/{id}
+POST   /api/leitores
+PUT    /api/leitores/{id}
+DELETE /api/leitores/{id}
+
+# Empréstimos
+GET    /api/emprestimos
+GET    /api/emprestimos/{id}
+POST   /api/emprestimos
+POST   /api/emprestimos/{id}/devolucao
 ```
 
-`GET` lista aceita `page`, `size`, `sort`, `q`, `categoria`. Flyway `V1__create_livros.sql`; `spring.jpa.hibernate.ddl-auto=validate`.
+As listagens aceitam `page`, `size`, `sort` e `q`. Livros aceitam `categoria`; leitores, `ativo`; empréstimos, `status`. Flyway `V1__create_livros.sql` e `V2__create_leitores_e_emprestimos.sql`; `spring.jpa.hibernate.ddl-auto=validate`.
 
 ## Docker Compose
 

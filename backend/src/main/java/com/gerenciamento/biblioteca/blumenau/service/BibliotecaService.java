@@ -7,6 +7,7 @@ import com.gerenciamento.biblioteca.blumenau.exception.ResourceNotFoundException
 import com.gerenciamento.biblioteca.blumenau.mapper.BibliotecaMapper;
 import com.gerenciamento.biblioteca.blumenau.model.BibliotecaModel;
 import com.gerenciamento.biblioteca.blumenau.repository.BibliotecaRepository;
+import com.gerenciamento.biblioteca.blumenau.repository.EmprestimoRepository;
 import jakarta.persistence.criteria.Predicate;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,9 +40,11 @@ public class BibliotecaService {
             "versao");
 
     private final BibliotecaRepository repository;
+    private final EmprestimoRepository emprestimoRepository;
 
-    public BibliotecaService(BibliotecaRepository repository) {
+    public BibliotecaService(BibliotecaRepository repository, EmprestimoRepository emprestimoRepository) {
         this.repository = repository;
+        this.emprestimoRepository = emprestimoRepository;
     }
 
     @Transactional(readOnly = true)
@@ -131,6 +134,10 @@ public class BibliotecaService {
     @Transactional
     public void remover(Long id) {
         BibliotecaModel entity = findEntity(id);
+        if (emprestimoRepository.existsByLivroId(id)) {
+            throw new ConflictException(
+                    "Livro possui empréstimos registrados e não pode ser removido.");
+        }
         repository.delete(entity);
     }
 

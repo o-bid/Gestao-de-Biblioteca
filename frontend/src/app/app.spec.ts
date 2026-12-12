@@ -20,6 +20,9 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.brand')?.textContent).toContain('Biblioteca');
-    expect(compiled.querySelectorAll('nav a').length).toBeGreaterThan(0);
+    const links = Array.from(compiled.querySelectorAll('nav a')).map((link) =>
+      link.textContent?.trim()
+    );
+    expect(links).toEqual(['Acervo', 'Leitores', 'Empréstimos']);
   });
 });
