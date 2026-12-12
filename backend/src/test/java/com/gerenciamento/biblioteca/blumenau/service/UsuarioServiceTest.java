@@ -103,6 +103,31 @@ class UsuarioServiceTest {
         verify(repository, never()).save(any(UsuarioModel.class));
     }
 
+    @Test
+    void definirAtivoAprovaCadastroPendente() {
+        UsuarioModel pendente = usuario(2L, RoleUsuario.BIBLIOTECARIO, false);
+        when(repository.findById(2L)).thenReturn(Optional.of(pendente));
+        when(repository.save(any(UsuarioModel.class))).thenAnswer(i -> i.getArgument(0));
+
+        var response = service.definirAtivo(2L, true);
+
+        assertThat(response.ativo()).isTrue();
+        assertThat(pendente.isAtivo()).isTrue();
+    }
+
+    @Test
+    void definirAtivoRejeitaDesativarUltimoAdminAtivo() {
+        UsuarioModel admin = usuario(1L, RoleUsuario.ADMIN, true);
+        when(repository.findById(1L)).thenReturn(Optional.of(admin));
+        when(repository.countByRoleAndAtivoTrue(RoleUsuario.ADMIN)).thenReturn(1L);
+
+        assertThatThrownBy(() -> service.definirAtivo(1L, false))
+                .isInstanceOf(ConflictException.class)
+                .hasMessageContaining("administrador");
+
+        verify(repository, never()).save(any(UsuarioModel.class));
+    }
+
     private UsuarioModel usuario(Long id, RoleUsuario role, boolean ativo) {
         UsuarioModel usuario = new UsuarioModel();
         usuario.setId(id);

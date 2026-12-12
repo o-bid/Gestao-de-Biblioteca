@@ -1,12 +1,25 @@
 import { Routes } from '@angular/router';
-import { adminGuard, authGuard } from './core/auth/auth.guard';
+import { adminGuard, authGuard, guestGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
     path: 'login',
+    canActivate: [guestGuard],
     loadComponent: () => import('./features/login/login.component').then((m) => m.LoginComponent)
   },
-  { path: '', redirectTo: 'livros', pathMatch: 'full' },
+  {
+    path: 'cadastro',
+    canActivate: [guestGuard],
+    loadComponent: () =>
+      import('./features/cadastro/cadastro.component').then((m) => m.CadastroComponent)
+  },
+  { path: '', redirectTo: 'painel', pathMatch: 'full' },
+  {
+    path: 'painel',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent)
+  },
   {
     path: 'livros',
     canActivate: [authGuard],
@@ -83,5 +96,5 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/usuarios/usuario-form.component').then((m) => m.UsuarioFormComponent)
   },
-  { path: '**', redirectTo: 'livros' }
+  { path: '**', redirectTo: 'painel' }
 ];

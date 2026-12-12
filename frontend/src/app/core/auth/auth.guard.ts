@@ -18,5 +18,10 @@ export const adminGuard: CanActivateFn = () => {
   if (usuario?.role === 'ADMIN' && usuario.ativo) {
     return true;
   }
-  return router.createUrlTree(['/livros']);
+  return router.createUrlTree(['/painel']);
+};
+
+export const guestGuard: CanActivateFn = () => {
+  const router = inject(Router);
+  return readToken() ? router.createUrlTree(['/painel']) : true;
 };

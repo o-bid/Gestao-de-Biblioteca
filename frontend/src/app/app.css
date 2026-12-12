@@ -1,4 +1,7 @@
 .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -6,7 +9,10 @@
   gap: 1rem;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1rem 1.25rem;
+  padding: 0.85rem 1.25rem;
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
 }
 
 .brand {
@@ -29,17 +35,26 @@
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.45rem 0.7rem;
-  border-radius: 0.45rem;
+  border-radius: 0.5rem;
   color: var(--muted);
+  font-weight: 550;
   text-decoration: none;
+  transition: background 120ms ease, color 120ms ease;
 }
 nav a:hover {
   color: var(--accent);
   background: var(--surface);
+}
+nav a.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .app-main {
@@ -52,6 +67,16 @@ nav a:hover {
   gap: 0.6rem;
   color: var(--muted);
   font-size: 0.85rem;
+}
+.user-avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-weight: 700;
 }
 .user-name {
   max-width: 14rem;

@@ -33,6 +33,7 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       MULTA_VALOR_DIARIA: ${MULTA_VALOR_DIARIA:-2.00}
+      SEED_FAKE_DATA: ${SEED_FAKE_DATA:-false}
     ports:
       - "${BACKEND_PORT:-8083}:8083"
     depends_on:

@@ -28,6 +28,7 @@ export class UsuarioListComponent {
   readonly totalPages = signal(0);
   readonly totalElements = signal(0);
   readonly removingId = signal<number | null>(null);
+  readonly alternandoId = signal<number | null>(null);
   readonly usuarioAtualId = this.auth.usuario()?.id ?? null;
 
   readonly filtros = this.fb.nonNullable.group({
@@ -120,6 +121,32 @@ export class UsuarioListComponent {
 
   rotuloRole(role: RoleUsuario): string {
     return role === 'ADMIN' ? 'Administrador' : 'Bibliotecário';
+  }
+
+  alternarAtivo(usuario: Usuario): void {
+    const ativando = !usuario.ativo;
+    const confirmed = window.confirm(
+      ativando
+        ? `Aprovar o cadastro de "${usuario.nome}" e liberar o acesso?`
+        : `Desativar o acesso de "${usuario.nome}"?`
+    );
+    if (!confirmed) return;
+
+    this.alternandoId.set(usuario.id);
+    this.error.set('');
+    this.service
+      .definirAtivo(usuario.id, ativando)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.alternandoId.set(null);
+          this.carregar();
+        },
+        error: (err: unknown) => {
+          this.alternandoId.set(null);
+          this.error.set(mensagemErro(err, 'Não foi possível alterar a situação do usuário.'));
+        }
+      });
   }
 
   private roleSelecionado(value: string): RoleUsuario | undefined {

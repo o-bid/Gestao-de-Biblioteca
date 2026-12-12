@@ -16,4 +16,6 @@ public interface UsuarioRepository
     boolean existsByEmailAndIdNot(String email, Long id);
 
     long countByRoleAndAtivoTrue(RoleUsuario role);
+
+    long countByAtivoFalse();
 }

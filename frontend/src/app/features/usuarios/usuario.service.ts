@@ -48,4 +48,10 @@ export class UsuarioService {
   remover(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
+
+  definirAtivo(id: number, ativo: boolean): Observable<Usuario> {
+    return this.http.patch<Usuario>(`${this.baseUrl}/${id}/ativo`, null, {
+      params: new HttpParams().set('ativo', ativo)
+    });
+  }
 }

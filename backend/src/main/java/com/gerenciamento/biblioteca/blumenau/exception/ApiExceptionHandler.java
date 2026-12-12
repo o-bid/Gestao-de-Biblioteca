@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -33,8 +34,8 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidation(MethodArgumentNotValidException exception) {
-        ProblemDetail detail = problem(
-                HttpStatus.BAD_REQUEST, "Dados inválidos", "Revise os campos informados.");
+        ProblemDetail detail =
+                problem(HttpStatus.BAD_REQUEST, "Dados inválidos", "Revise os campos informados.");
         Map<String, String> fieldErrors = new LinkedHashMap<>();
         for (FieldError error : exception.getBindingResult().getFieldErrors()) {
             fieldErrors.putIfAbsent(error.getField(), error.getDefaultMessage());
@@ -45,7 +46,10 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail handleUnreadable(HttpMessageNotReadableException exception) {
-        return problem(HttpStatus.BAD_REQUEST, "Requisição inválida", "JSON malformado ou campos com tipo inválido.");
+        return problem(
+                HttpStatus.BAD_REQUEST,
+                "Requisição inválida",
+                "JSON malformado ou campos com tipo inválido.");
     }
 
     @ExceptionHandler({DataIntegrityViolationException.class, OptimisticLockingFailureException.class})
@@ -59,6 +63,14 @@ public class ApiExceptionHandler {
     @ExceptionHandler(BadCredentialsException.class)
     public ProblemDetail handleBadCredentials(BadCredentialsException exception) {
         return problem(HttpStatus.UNAUTHORIZED, "Não autorizado", "E-mail ou senha inválidos.");
+    }
+
+    @ExceptionHandler(DisabledException.class)
+    public ProblemDetail handleDisabled(DisabledException exception) {
+        return problem(
+                HttpStatus.FORBIDDEN,
+                "Cadastro pendente",
+                "Seu cadastro ainda aguarda aprovação de um administrador.");
     }
 
     private ProblemDetail problem(HttpStatus status, String title, String detailMessage) {

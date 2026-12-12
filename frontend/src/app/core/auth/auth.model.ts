@@ -22,6 +22,12 @@ export interface LoginResponse {
   usuario: Usuario;
 }
 
+export interface CadastroRequest {
+  nome: string;
+  email: string;
+  senha: string;
+}
+
 export interface UsuarioRequest {
   nome: string;
   email: string;

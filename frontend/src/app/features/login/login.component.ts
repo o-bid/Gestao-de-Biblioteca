@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { mensagemErro } from '../../shared/mensagem-erro';
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -45,7 +45,7 @@ export class LoginComponent {
         next: () => {
           this.saving.set(false);
           const redirect = this.route.snapshot.queryParamMap.get('redirect');
-          const destino = redirect && /^\/(?!\/)/.test(redirect) ? redirect : '/livros';
+          const destino = redirect && /^\/(?!\/)/.test(redirect) ? redirect : '/painel';
           void this.router.navigateByUrl(destino);
         },
         error: (err: unknown) => {

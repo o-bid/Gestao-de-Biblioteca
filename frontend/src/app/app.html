@@ -1,20 +1,36 @@
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 @if (auth.isAuthenticated()) {
   <header class="app-header">
-    <a class="brand" routerLink="/livros" aria-label="Página inicial da Biblioteca">
+    <a class="brand" routerLink="/painel" aria-label="Página inicial da Biblioteca">
       <span class="brand-mark" aria-hidden="true">📚</span>
       <span>Biblioteca</span>
     </a>
     <nav aria-label="Navegação principal">
-      <a routerLink="/livros">Acervo</a>
-      <a routerLink="/leitores">Leitores</a>
-      <a routerLink="/emprestimos">Empréstimos</a>
-      <a routerLink="/multas">Multas</a>
+      <a routerLink="/painel" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span aria-hidden="true">📊</span> Painel
+      </a>
+      <a routerLink="/livros" routerLinkActive="active">
+        <span aria-hidden="true">📖</span> Acervo
+      </a>
+      <a routerLink="/leitores" routerLinkActive="active">
+        <span aria-hidden="true">🧑‍🤝‍🧑</span> Leitores
+      </a>
+      <a routerLink="/emprestimos" routerLinkActive="active">
+        <span aria-hidden="true">🔁</span> Empréstimos
+      </a>
+      <a routerLink="/multas" routerLinkActive="active">
+        <span aria-hidden="true">💰</span> Multas
+      </a>
       @if (auth.isAdmin()) {
-        <a routerLink="/usuarios">Usuários</a>
+        <a routerLink="/usuarios" routerLinkActive="active">
+          <span aria-hidden="true">⚙️</span> Usuários
+        </a>
       }
     </nav>
     <div class="user-area">
+      <span class="user-avatar" aria-hidden="true">
+        {{ auth.usuario()?.nome?.charAt(0)?.toUpperCase() }}
+      </span>
       <span class="user-name">{{ auth.usuario()?.nome }}</span>
       <button class="logout" type="button" (click)="auth.sair()">Sair</button>
     </div>

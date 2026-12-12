@@ -49,12 +49,11 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.brand')?.textContent).toContain('Biblioteca');
-    expect(linksDeNavegacao(compiled)).toEqual([
-      'Acervo',
-      'Leitores',
-      'Empréstimos',
-      'Multas'
-    ]);
+    const links = linksDeNavegacao(compiled);
+    expect(links).toHaveLength(5);
+    for (const label of ['Painel', 'Acervo', 'Leitores', 'Empréstimos', 'Multas']) {
+      expect(links.some((link) => link.includes(label))).toBe(true);
+    }
   });
 
   it('should show the users link only for administrators', async () => {
@@ -69,6 +68,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(linksDeNavegacao(compiled)).toContain('Usuários');
+    expect(linksDeNavegacao(compiled).some((link) => link.includes('Usuários'))).toBe(true);
   });
 });

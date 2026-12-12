@@ -125,6 +125,20 @@ public class UsuarioService {
     }
 
     @Transactional
+    public UsuarioResponse definirAtivo(Long id, boolean ativo) {
+        UsuarioModel entity = findEntity(id);
+        if (!ativo
+                && entity.isAtivo()
+                && entity.getRole() == RoleUsuario.ADMIN
+                && repository.countByRoleAndAtivoTrue(RoleUsuario.ADMIN) <= 1) {
+            throw new ConflictException(
+                    "Não é possível desativar o último administrador ativo.");
+        }
+        entity.setAtivo(ativo);
+        return UsuarioMapper.toResponse(repository.save(entity));
+    }
+
+    @Transactional
     public void remover(Long id) {
         UsuarioModel entity = findEntity(id);
         if (entity.getRole() == RoleUsuario.ADMIN

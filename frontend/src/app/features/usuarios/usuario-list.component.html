@@ -93,6 +93,26 @@
               <td class="actions">
                 <a class="button" [routerLink]="['/usuarios', 'editar', usuario.id]">Editar</a>
                 <button
+                  class="button"
+                  type="button"
+                  [class.button-approve]="!usuario.ativo"
+                  [disabled]="alternandoId() === usuario.id || usuario.id === usuarioAtualId"
+                  [title]="
+                    usuario.id === usuarioAtualId
+                      ? 'Não é possível alterar a situação do próprio usuário'
+                      : usuario.ativo
+                        ? 'Desativar acesso'
+                        : 'Aprovar cadastro'
+                  "
+                  (click)="alternarAtivo(usuario)"
+                >
+                  @if (alternandoId() === usuario.id) {
+                    Salvando…
+                  } @else {
+                    {{ usuario.ativo ? 'Desativar' : 'Aprovar' }}
+                  }
+                </button>
+                <button
                   class="button button-danger"
                   type="button"
                   [disabled]="removingId() === usuario.id || usuario.id === usuarioAtualId"

@@ -1,0 +1,144 @@
+<section class="page" aria-labelledby="painel-title">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Visão geral</p>
+      <h1 id="painel-title">Painel</h1>
+      <p class="subtitle">Indicadores do acervo, circulação e multas em tempo real.</p>
+    </div>
+    <div class="quick-actions">
+      <a class="button button-primary" routerLink="/emprestimos/novo">Novo empréstimo</a>
+      <a class="button" routerLink="/leitores/novo">Novo leitor</a>
+      <a class="button" routerLink="/livros/novo">Novo livro</a>
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">
+      <span>{{ error() }}</span>
+      <button class="button" type="button" (click)="carregar()">Tentar novamente</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="message" role="status">Carregando indicadores…</p>
+  } @else if (resumo(); as r) {
+    <div class="cards">
+      <a class="card" routerLink="/livros">
+        <span class="card-label">Títulos no acervo</span>
+        <strong class="card-value">{{ r.titulos }}</strong>
+        <span class="card-hint">{{ r.exemplaresDisponiveis }} de {{ r.exemplaresTotal }} exemplares disponíveis</span>
+      </a>
+
+      <a class="card" routerLink="/emprestimos">
+        <span class="card-label">Empréstimos ativos</span>
+        <strong class="card-value">{{ r.emprestimosAtivos }}</strong>
+        @if (r.emprestimosAtrasados > 0) {
+          <span class="card-hint danger">{{ r.emprestimosAtrasados }} em atraso</span>
+        } @else {
+          <span class="card-hint">{{ r.emprestimosDevolvidos }} devolvidos no histórico</span>
+        }
+      </a>
+
+      <a class="card" routerLink="/leitores">
+        <span class="card-label">Leitores ativos</span>
+        <strong class="card-value">{{ r.leitoresAtivos }}</strong>
+        <span class="card-hint">{{ r.leitoresTotal }} cadastrados no total</span>
+      </a>
+
+      <a class="card" routerLink="/multas">
+        <span class="card-label">Multas pendentes</span>
+        <strong class="card-value">{{ r.multasPendentes }}</strong>
+        <span class="card-hint" [class.danger]="r.valorMultasPendentes > 0">
+          {{ formatarMoeda(r.valorMultasPendentes) }} a receber
+        </span>
+      </a>
+
+      @if (auth.isAdmin()) {
+        <a class="card" routerLink="/usuarios">
+          <span class="card-label">Cadastros pendentes</span>
+          <strong class="card-value">{{ r.usuariosPendentes }}</strong>
+          <span class="card-hint">Aguardando aprovação de administrador</span>
+        </a>
+      }
+    </div>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="ultimos-emprestimos">
+        <div class="panel-header">
+          <h2 id="ultimos-emprestimos">Últimos empréstimos</h2>
+          <a routerLink="/emprestimos">Ver todos</a>
+        </div>
+
+        @if (r.ultimosEmprestimos.length === 0) {
+          <p class="empty">Nenhum empréstimo registrado ainda.</p>
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Livro</th>
+                  <th scope="col">Leitor</th>
+                  <th scope="col">Prevista</th>
+                  <th scope="col">Situação</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (emprestimo of r.ultimosEmprestimos; track emprestimo.id) {
+                  <tr>
+                    <td>
+                      <strong>{{ emprestimo.livroTitulo }}</strong>
+                      <small>{{ emprestimo.livroAutor }}</small>
+                    </td>
+                    <td>{{ emprestimo.leitorNome }}</td>
+                    <td>{{ formatarData(emprestimo.dataPrevistaDevolucao) }}</td>
+                    <td>
+                      @if (emprestimo.status === 'DEVOLVIDO') {
+                        <span class="badge">Devolvido</span>
+                      } @else if (emprestimo.atrasado) {
+                        <span class="badge badge-late">Atrasado</span>
+                      } @else {
+                        <span class="badge badge-open">Em andamento</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+
+      <section class="panel" aria-labelledby="ultimas-multas">
+        <div class="panel-header">
+          <h2 id="ultimas-multas">Últimas multas</h2>
+          <a routerLink="/multas">Ver todas</a>
+        </div>
+
+        @if (r.ultimasMultas.length === 0) {
+          <p class="empty">Nenhuma multa registrada.</p>
+        } @else {
+          <ul class="fine-list">
+            @for (multa of r.ultimasMultas; track multa.id) {
+              <li>
+                <div>
+                  <strong>{{ multa.leitorNome }}</strong>
+                  <small>{{ multa.livroTitulo }} · {{ multa.diasAtraso }} dia(s)</small>
+                </div>
+                <div class="fine-value">
+                  <span>{{ formatarMoeda(multa.valor) }}</span>
+                  <span
+                    class="badge"
+                    [class.badge-pending]="multa.status === 'PENDENTE'"
+                    [class.badge-paid]="multa.status === 'PAGA'"
+                  >
+                    {{ multa.status === 'PAGA' ? 'Paga' : 'Pendente' }}
+                  </span>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</section>

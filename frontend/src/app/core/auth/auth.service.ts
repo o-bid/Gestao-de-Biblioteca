@@ -3,7 +3,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { LoginRequest, LoginResponse, Usuario } from './auth.model';
+import { CadastroRequest, LoginRequest, LoginResponse, Usuario } from './auth.model';
 import { clearSession, readToken, readUsuario, saveSession } from './auth-storage';
 
 @Injectable({ providedIn: 'root' })
@@ -32,6 +32,10 @@ export class AuthService {
         this.usuario.set(response.usuario);
       })
     );
+  }
+
+  cadastrar(request: CadastroRequest): Observable<Usuario> {
+    return this.http.post<Usuario>(`${this.baseUrl}/cadastro`, request);
   }
 
   sair(): void {

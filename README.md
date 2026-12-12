@@ -29,11 +29,14 @@ O escopo atual cobre o **acervo de livros**, o **cadastro de leitores** e a **ci
 
 ### Backend
 
-- API REST em `/api/auth`, `/api/biblioteca`, `/api/leitores`, `/api/emprestimos`, `/api/multas` e `/api/usuarios`.
+- API REST em `/api/auth`, `/api/biblioteca`, `/api/leitores`, `/api/emprestimos`, `/api/multas`, `/api/usuarios` e `/api/dashboard`.
 - Autenticação stateless com JWT (HS256), senhas com BCrypt, perfis `ADMIN` e `BIBLIOTECARIO` e rotas protegidas por perfil.
 - CRUD de livros: criar, listar, buscar, atualizar e remover.
 - CRUD de leitores com nome, e-mail, telefone, documento e situação (ativo/inativo); e-mail e documento únicos.
 - CRUD de usuários do sistema (somente `ADMIN`), com proteção contra remover/desativar o último administrador ativo.
+- Cadastro público de novos bibliotecários em `/api/auth/cadastro`, criado como inativo até a aprovação de um administrador (`PATCH /api/usuarios/{id}/ativo`).
+- Painel agregado em `/api/dashboard` com indicadores do acervo, circulação, leitores, multas e últimos movimentos.
+- Carga opcional de dados de demonstração no start (`SEED_FAKE_DATA=true`), idempotente, com livros, leitores, empréstimos e multas.
 - Circulação: registro de empréstimo, consulta e devolução, com status `ATIVO`/`DEVOLVIDO`.
 - Multas geradas automaticamente na devolução com atraso, com valor diário configurável e ação de pagamento.
 - Paginação, ordenação, busca textual e filtros por categoria, situação do leitor e status do empréstimo.
@@ -66,12 +69,14 @@ O escopo atual cobre o **acervo de livros**, o **cadastro de leitores** e a **ci
 
 - Angular standalone com lazy loading, reactive forms e signals.
 - Login com JWT, guarda de rotas, interceptor que adiciona o token e trata `401`.
+- Tela pública de cadastro em `/cadastro`, com confirmação de senha e aviso de aprovação pendente.
+- Painel inicial em `/painel` com cartões de indicadores, últimos empréstimos e últimas multas.
 - Navegação condicionada ao perfil: a aba **Usuários** aparece apenas para administradores.
 - Acervo: lista responsiva com busca, filtro por categoria, paginação, editar e remover com confirmação.
 - Leitores: lista com busca e filtro por situação; formulário de criação/edição com validação, contato e documento.
 - Empréstimos: lista com busca e filtro por status, indicação de atraso e ação de devolução; formulário com seleção de livro disponível e leitor ativo.
 - Multas: lista com busca e filtro por situação, valor em BRL e ação de registrar pagamento.
-- Usuários: lista e formulário de criação/edição, com perfil, situação e troca de senha.
+- Usuários: lista e formulário de criação/edição, com perfil, situação e troca de senha; aprovação/desativação direto na lista.
 - Formulários com validação e mensagens de erro do backend.
 - Estados de loading, vazio e erro, com opção de tentar novamente.
 - Proxy local `/api` configurável por `BACKEND_PORT`.
@@ -173,12 +178,17 @@ notepad .env
 | `ADMIN_EMAIL` | e-mail do administrador inicial |
 | `ADMIN_PASSWORD` | senha do administrador inicial |
 | `MULTA_VALOR_DIARIA` | valor cobrado por dia de atraso (padrão `2.00`) |
+| `SEED_FAKE_DATA` | `true` cria dados de demonstração no primeiro start (padrão `false`) |
 
 Preencha `DB_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `JWT_SECRET` e `ADMIN_PASSWORD` no `.env` com valores fortes e diferentes entre si. Gere o segredo JWT com `openssl rand -base64 48` (ou outro gerador seguro).
 
 O Compose cria o banco `biblioteca` e o usuário definido em `DB_USERNAME` com acesso a ele. O backend não conecta como `root`.
 
 Se você já possui um volume MySQL antigo com senha desconhecida, defina `MYSQL_VOLUME` com um **nome novo** para iniciar um banco limpo sem apagar o volume antigo.
+
+### Dados de demonstração
+
+Com `SEED_FAKE_DATA=true`, o backend cria no primeiro start uma carga de exemplo: 10 livros, 6 leitores, 10 empréstimos (incluindo atrasados) e 3 multas. A carga é idempotente e usa um leitor marcador, portanto não duplica dados a cada reinício. Use apenas em desenvolvimento/testes e volte para `false` em produção.
 
 ---
 
@@ -423,6 +433,7 @@ Base: `/api/auth`
 
 ```http
 POST /api/auth/login
+POST /api/auth/cadastro
 GET  /api/auth/me
 ```
 
@@ -439,10 +450,21 @@ A resposta do login contém `token` (JWT), `expiraEm` e os dados do `usuario`. E
 Authorization: Bearer <token>
 ```
 
-- `POST /api/auth/login` é público; todas as outras rotas `/api/**` exigem token válido.
+- `POST /api/auth/login` e `POST /api/auth/cadastro` são públicos; todas as outras rotas `/api/**` exigem token válido.
 - `/api/usuarios/**` exige perfil `ADMIN`.
 - Token ausente, inválido ou expirado retorna `401`; perfil insuficiente retorna `403`.
 - O administrador inicial é criado no primeiro start a partir de `ADMIN_EMAIL` e `ADMIN_PASSWORD`.
+- `POST /api/auth/cadastro` recebe `nome`, `email` e `senha`, cria um `BIBLIOTECARIO` **inativo** e retorna `201`. O login desse usuário retorna `403` até a aprovação por um administrador.
+
+### Painel
+
+Base: `/api/dashboard`
+
+```http
+GET /api/dashboard
+```
+
+Retorna contadores de títulos, exemplares totais/disponíveis, empréstimos ativos/atrasados/devolvidos, leitores ativos/total, usuários pendentes, multas pendentes/pagas, valor das multas pendentes e as listas dos últimos 5 empréstimos e multas.
 
 ### Multas
 
@@ -468,6 +490,7 @@ GET    /api/usuarios?page=0&size=20&sort=nome,asc&q=...&role=ADMIN&ativo=true
 GET    /api/usuarios/{id}
 POST   /api/usuarios
 PUT    /api/usuarios/{id}
+PATCH  /api/usuarios/{id}/ativo?ativo=true
 DELETE /api/usuarios/{id}
 ```
 
@@ -485,6 +508,7 @@ DELETE /api/usuarios/{id}
 - `senha` é obrigatória no `POST` e opcional no `PUT` (em branco mantém a atual).
 - A senha nunca é retornada; o armazenamento usa hash BCrypt.
 - O último administrador ativo não pode ser removido, desativado ou rebaixado (`409`).
+- `PATCH /{id}/ativo?ativo=true` aprova um cadastro pendente ou reativa um usuário; `ativo=false` desativa o acesso. A regra do último administrador também se aplica.
 
 ### Códigos de resposta
 
@@ -510,11 +534,11 @@ Erros usam `ProblemDetail`; erros de validação incluem `fieldErrors`.
 
 ```powershell
 cd backend
-.\mvnw.cmd -Dtest="BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest,MultaServiceTest,UsuarioServiceTest" test
+.\mvnw.cmd -Dtest="BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest,MultaServiceTest,UsuarioServiceTest,AuthServiceTest,DashboardServiceTest" test
 .\mvnw.cmd -DskipTests compile
 ```
 
-Resultado atual: **25 testes, 0 falhas** (`BibliotecaServiceTest`, `LeitorServiceTest`, `EmprestimoServiceTest`, `MultaServiceTest` e `UsuarioServiceTest`).
+Resultado atual: **33 testes, 0 falhas** (`BibliotecaServiceTest`, `LeitorServiceTest`, `EmprestimoServiceTest`, `MultaServiceTest`, `UsuarioServiceTest`, `AuthServiceTest` e `DashboardServiceTest`).
 
 O `.\mvnw.cmd test` completo inclui `BlumenauApplicationTests.contextLoads`, que exige MySQL disponível. Rode-o com o banco ativo ou em um perfil de teste isolado.
 
@@ -655,8 +679,8 @@ Depois abra o pull request para `main`. Antes de abrir: `git status` deve estar 
 
 1. **Obra vs exemplar**: tabelas `obras` e `exemplares`, código de barras/QR, localização, condição, autores, editoras, categorias e capas.
 2. **Leitores avançado**: tipos, limites por tipo, suspensão, consentimento e retenção LGPD.
-3. **Circulação avançada**: renovação, multa automática por atraso, perda/dano, notificações e histórico detalhado.
+3. **Circulação avançada**: renovação, perda/dano, notificações por e-mail e histórico detalhado.
 4. **Reservas**: fila, prioridade, prazo de retirada, expiração, disponibilidade futura e notificações.
-5. **Operação**: inventário, entrada/baixa, relatórios, dashboard, auditoria e exportação.
-6. **Segurança**: autenticação, roles `MEMBER/LIBRARIAN/ADMIN`, autorização por endpoint/objeto e auditoria.
+5. **Operação**: inventário, entrada/baixa, relatórios avançados, auditoria e exportação (o painel inicial já existe).
+6. **Segurança**: recuperação de senha, autorização por objeto, expiração/renovação de sessão e auditoria de acessos.
 7. **Qualidade**: Testcontainers, testes de integração da API, e2e e pipeline CI.

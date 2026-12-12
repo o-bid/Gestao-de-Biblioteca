@@ -64,6 +64,14 @@ h1 {
   color: var(--danger);
   border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
 }
+.button-approve {
+  color: #1e9e63;
+  border-color: color-mix(in srgb, #1e9e63 45%, var(--border));
+  background: color-mix(in srgb, #1e9e63 10%, var(--surface));
+}
+.button-approve:hover {
+  background: color-mix(in srgb, #1e9e63 18%, var(--surface));
+}
 
 .filters {
   display: grid;
@@ -192,7 +200,7 @@ td strong {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  min-width: 11rem;
+  min-width: 18rem;
 }
 .actions .button {
   padding: 0.4rem 0.55rem;

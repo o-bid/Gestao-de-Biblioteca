@@ -60,6 +60,8 @@ public class SecurityConfig {
                         .permitAll()
                         .requestMatchers("/api/auth/login")
                         .permitAll()
+                        .requestMatchers("/api/auth/cadastro")
+                        .permitAll()
                         .requestMatchers("/api/usuarios/**")
                         .hasRole("ADMIN")
                         .requestMatchers("/api/**")
