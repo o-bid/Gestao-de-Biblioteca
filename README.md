@@ -115,52 +115,34 @@ Gerenciamento-de-Biblioteca-backend/
 
 ---
 
-## Configuração do `.env`
+## Configuração do ambiente
 
-O `.env` fica na **raiz do projeto** e não deve ser versionado.
+O projeto usa um arquivo `.env` na **raiz**, não versionado, para configurações e credenciais locais. Nenhuma chave, senha ou credencial real deve ser colocada neste README nem no repositório.
 
 ```powershell
 Copy-Item .env.example .env    # se .env.example existir no seu checkout
 notepad .env
 ```
 
-> Neste repositório o `.env.example` está atualmente listado no `.gitignore`. Se ele não estiver disponível em um clone novo, crie o `.env` manualmente com o modelo abaixo.
-
-```dotenv
-# Spring Boot / MySQL local
-DB_URL=jdbc:mysql://localhost:3308/biblioteca
-DB_USERNAME=biblioteca
-DB_PASSWORD=troque-me-db
-SERVER_PORT=8083
-
-# Portas publicadas pelo Docker Compose (host)
-BACKEND_PORT=8083
-FRONTEND_PORT=4200
-
-# Senha do usuário root do MySQL (diferente da senha da aplicação)
-MYSQL_ROOT_PASSWORD=troque-me-root
-
-# Volume do MySQL. Troque o nome para iniciar um banco novo sem apagar o antigo.
-MYSQL_VOLUME=biblioteca_mysql_data
-
-CORS_ALLOWED_ORIGINS=http://localhost:4200,http://localhost:4201
-```
+> Se o `.env.example` não estiver disponível, crie o `.env` manualmente usando apenas os nomes de variáveis da tabela abaixo. Os valores são definidos por você e permanecem somente no seu ambiente.
 
 ### Variáveis
 
-| Variável | Finalidade | Exemplo |
-|---|---|---|
-| `DB_URL` | JDBC URL usada pelo Spring | `jdbc:mysql://localhost:3308/biblioteca` |
-| `DB_USERNAME` | usuário da aplicação no MySQL | `biblioteca` |
-| `DB_PASSWORD` | senha do usuário da aplicação | valor local forte |
-| `SERVER_PORT` | porta **interna** do backend Spring | `8083` |
-| `BACKEND_PORT` | porta do backend publicada no Compose e destino do proxy local | `8083` |
-| `FRONTEND_PORT` | porta do frontend publicada no Compose | `4200` |
-| `MYSQL_ROOT_PASSWORD` | senha do usuário `root` do MySQL | valor local forte |
-| `MYSQL_VOLUME` | nome do volume do MySQL | `biblioteca_mysql_data` |
-| `CORS_ALLOWED_ORIGINS` | origens permitidas pelo CORS | `http://localhost:4200` |
+| Variável | Finalidade |
+|---|---|
+| `DB_URL` | endereço JDBC do MySQL |
+| `DB_USERNAME` | usuário da aplicação no MySQL |
+| `DB_PASSWORD` | senha do usuário da aplicação |
+| `SERVER_PORT` | porta **interna** do backend Spring (padrão `8083`) |
+| `BACKEND_PORT` | porta do backend publicada no Compose e destino do proxy local |
+| `FRONTEND_PORT` | porta do frontend publicada no Compose |
+| `MYSQL_ROOT_PASSWORD` | senha do usuário `root` do MySQL, separada da aplicação |
+| `MYSQL_VOLUME` | nome do volume do MySQL |
+| `CORS_ALLOWED_ORIGINS` | origens permitidas pelo CORS |
 
-O Compose cria o banco `biblioteca` e o usuário `DB_USERNAME` com acesso a ele. O backend **não conecta mais como `root`**.
+Preencha `DB_PASSWORD` e `MYSQL_ROOT_PASSWORD` no `.env` com valores fortes e diferentes entre si.
+
+O Compose cria o banco `biblioteca` e o usuário definido em `DB_USERNAME` com acesso a ele. O backend não conecta como `root`.
 
 Se você já possui um volume MySQL antigo com senha desconhecida, defina `MYSQL_VOLUME` com um **nome novo** para iniciar um banco limpo sem apagar o volume antigo.
 
@@ -233,20 +215,14 @@ docker compose --env-file ../.env up -d --build backend
 
 ### Backend
 
-Requer MySQL acessível e as variáveis `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`. O `SERVER_PORT` é opcional (padrão `8083`).
+Requer MySQL acessível e as variáveis `DB_URL`, `DB_USERNAME` e `DB_PASSWORD` definidas no ambiente ou em `backend/.env`. O `SERVER_PORT` é opcional.
 
 ```powershell
 cd backend
-
-$env:DB_URL="jdbc:mysql://localhost:3308/biblioteca"
-$env:DB_USERNAME="biblioteca"
-$env:DB_PASSWORD="SUA_SENHA"
-$env:SERVER_PORT="8084"   # use 8083 se estiver livre
-
 .\mvnw.cmd spring-boot:run
 ```
 
-Alternativamente, crie `backend/.env` com essas variáveis; o `spring-dotenv` lê o `.env` do diretório de trabalho do backend. O `.env` da raiz é lido pelo Compose e pelo proxy do frontend, não automaticamente pelo Spring.
+Os valores de conexão e senha não são documentados aqui. Configure-os no seu ambiente local ou em `backend/.env`; o `spring-dotenv` lê o `.env` do diretório de trabalho do backend. O `.env` da raiz é lido pelo Compose e pelo proxy do frontend, não automaticamente pelo Spring.
 
 Se `8083` estiver ocupada, use `SERVER_PORT=8084` e mantenha `BACKEND_PORT=8084` no `.env` para o proxy do frontend apontar para o lugar certo.
 
