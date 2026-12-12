@@ -4,27 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 07 / atualizando projeto frontend">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 08 / Atualizando sistema">
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/README.MD" beforeDir="false" afterPath="$PROJECT_DIR$/backend/README.MD" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/controller/BibliotecaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/controller/BibliotecaController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/dto/LivroRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/dto/LivroRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/mapper/BibliotecaMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/mapper/BibliotecaMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/model/BibliotecaModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/model/BibliotecaModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/repository/BibliotecaRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/repository/BibliotecaRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/service/BibliotecaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/service/BibliotecaService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/app.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/styles.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/proxy.conf.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/proxy.conf.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -109,6 +97,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="feat 06 / atualizando projeto" />
     <MESSAGE value="feat 07 / atualizando projeto frontend" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat 07 / atualizando projeto frontend" />
+    <MESSAGE value="feat 08 / Atualizando sistema" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat 08 / Atualizando sistema" />
   </component>
 </project>
