@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 10 / Atualizando sistema" />
+    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 11 / Atualizando sistema">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -90,6 +93,7 @@
     <MESSAGE value="feat 07 / atualizando projeto frontend" />
     <MESSAGE value="feat 08 / Atualizando sistema" />
     <MESSAGE value="feat 09 / Atualizando sistema" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat 09 / Atualizando sistema" />
+    <MESSAGE value="feat 11 / Atualizando sistema" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat 11 / Atualizando sistema" />
   </component>
 </project>
