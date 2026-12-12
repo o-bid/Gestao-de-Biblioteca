@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - backend
+      - frontend
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (Java 21)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Dar permissão ao Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: Compilar
+        run: ./mvnw -B -DskipTests compile
+
+      - name: Testes unitários dos serviços
+        run: ./mvnw -B -Dtest=BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest test
+
+  frontend:
+    name: Frontend (Node 22)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build de produção
+        run: npm run build
+
+      - name: Testes
+        run: npm test -- --watch=false
+
+  hygiene:
+    name: Higiene do repositório
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bloquear artefatos de build versionados
+        run: |
+          proibidos=$(git ls-files | grep -E '(^|/)(node_modules|dist|\.angular|target|\.idea|\.agentbridge)/' || true)
+          if [ -n "$proibidos" ]; then
+            echo "Arquivos que não devem ser versionados:"
+            echo "$proibidos"
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)\.env$'; then
+            echo "Arquivo .env versionado. Remova do índice."
+            exit 1
+          fi

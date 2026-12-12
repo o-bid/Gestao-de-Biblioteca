@@ -19,6 +19,7 @@ O escopo atual cobre o **acervo de livros**, o **cadastro de leitores** e a **ci
 - [API](#api)
 - [Testes e verificação](#testes-e-verificação)
 - [Solução de problemas](#solução-de-problemas)
+- [Versionamento e branches](#versionamento-e-branches)
 - [Segurança](#segurança)
 - [Próximos passos](#próximos-passos)
 
@@ -514,6 +515,33 @@ O `ng serve` ou outro frontend pode estar rodando. Pare o processo ou use `FRONT
 
 ---
 
+## Versionamento e branches
+
+- **`main` é o branch padrão** e deve estar sempre buildável.
+- `backend` e `frontend` são branches de trabalho. Ao concluir uma mudança, faça merge em `main` por pull request.
+- **Não versione artefatos gerados**: `node_modules/`, `dist/`, `.angular/`, `target/`, `.idea/` e `.agentbridge/` ficam fora do Git (veja o `.gitignore`).
+- O `.env` real nunca é versionado. O `.env.example` é o único modelo versionado e contém apenas placeholders.
+- A CI (`.github/workflows/ci.yml`) compila o backend, roda os testes unitários, faz build/testes do frontend e **falha se artefatos de build ou `.env` forem versionados**.
+
+Fluxo sugerido para novas mudanças:
+
+```powershell
+git switch main
+git pull
+git switch -c feat/minha-melhoria
+
+# implemente e valide localmente
+git add .
+git commit -m "feat: descreve a mudança"
+git push -u origin feat/minha-melhoria
+```
+
+Depois abra o pull request para `main`. Antes de abrir: `git status` deve estar limpo e sem `.env`.
+
+> Se uma credencial real já foi commitada, apagar o arquivo não revoga a exposição. Rotacione a senha e limpe o histórico com `git filter-repo` (operação destrutiva que exige `force push`).
+
+---
+
 ## Segurança
 
 - `.env` é ignorado pelo Git. **Não versione segredos.**
@@ -530,7 +558,7 @@ O `ng serve` ou outro frontend pode estar rodando. Pare o processo ou use `FRONT
     - imagem Docker non-root, versões fixadas e scan de vulnerabilidades;
     - CI com `clean verify`, testes/build do frontend e secret scan.
 
-> Recomendação: mantenha um `.env.example` versionado **sem valores reais** para facilitar o setup. Neste repositório ele está atualmente no `.gitignore`; se essa não for a intenção, remova essa linha e versione o exemplo.
+> O `.env.example` é versionado apenas com placeholders. Nunca copie valores reais para ele.
 
 ---
 

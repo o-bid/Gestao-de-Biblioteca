@@ -1,2 +1,41 @@
+# ---------------------------------------------------------------------------
+# Arquivos de ambiente: nunca versione valores reais.
+# O .env.example é o único modelo que deve ser versionado (sem credenciais).
+# ---------------------------------------------------------------------------
 .env
-.env.example
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Dependências e artefatos de build (gerados localmente / pela CI)
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+.angular/
+target/
+build/
+out/
+coverage/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ---------------------------------------------------------------------------
+# IDEs e ferramentas locais
+# ---------------------------------------------------------------------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.agentbridge/
+
+# ---------------------------------------------------------------------------
+# Sistema operacional
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini

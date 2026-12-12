@@ -1,0 +1,17 @@
+# Normaliza finais de linha e evita diffs falsos entre Windows/Linux.
+* text=auto
+
+# Scripts que precisam manter o final de linha do sistema
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.sh  text eol=lf
+mvnw  text eol=lf
+
+# Binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.jar binary
