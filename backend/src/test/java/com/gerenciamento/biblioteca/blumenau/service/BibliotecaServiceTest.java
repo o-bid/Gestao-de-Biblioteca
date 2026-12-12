@@ -10,6 +10,7 @@ import com.gerenciamento.biblioteca.blumenau.dto.BibliotecaRequest;
 import com.gerenciamento.biblioteca.blumenau.exception.ConflictException;
 import com.gerenciamento.biblioteca.blumenau.model.BibliotecaModel;
 import com.gerenciamento.biblioteca.blumenau.repository.BibliotecaRepository;
+import com.gerenciamento.biblioteca.blumenau.repository.EmprestimoRepository;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,11 +25,14 @@ class BibliotecaServiceTest {
     @Mock
     private BibliotecaRepository repository;
 
+    @Mock
+    private EmprestimoRepository emprestimoRepository;
+
     private BibliotecaService service;
 
     @BeforeEach
     void setUp() {
-        service = new BibliotecaService(repository);
+        service = new BibliotecaService(repository, emprestimoRepository);
     }
 
     @Test
@@ -89,6 +93,18 @@ class BibliotecaServiceTest {
         assertThatThrownBy(() -> service.atualizar(1L, request(2, null)))
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("emprestados");
+    }
+
+    @Test
+    void removerRejeitaLivroComEmprestimosRegistrados() {
+        BibliotecaModel existing = new BibliotecaModel();
+        existing.setId(1L);
+        when(repository.findById(1L)).thenReturn(Optional.of(existing));
+        when(emprestimoRepository.existsByLivroId(1L)).thenReturn(true);
+
+        assertThatThrownBy(() -> service.remover(1L))
+                .isInstanceOf(ConflictException.class)
+                .hasMessageContaining("empréstimos");
     }
 
     private BibliotecaRequest request(int quantidadeTotal, String isbn) {

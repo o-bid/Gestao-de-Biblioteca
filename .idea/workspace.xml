@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 11 / Atualizando sistema">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    <list default="true" id="c7886636-2022-493a-82be-f662dc4d384d" name="Changes" comment="feat 12 / Atualizando readme">
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/service/BibliotecaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/gerenciamento/biblioteca/blumenau/service/BibliotecaService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/test/java/com/gerenciamento/biblioteca/blumenau/service/BibliotecaServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/test/java/com/gerenciamento/biblioteca/blumenau/service/BibliotecaServiceTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,6 +94,7 @@
     <MESSAGE value="feat 08 / Atualizando sistema" />
     <MESSAGE value="feat 09 / Atualizando sistema" />
     <MESSAGE value="feat 11 / Atualizando sistema" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat 11 / Atualizando sistema" />
+    <MESSAGE value="feat 12 / Atualizando readme" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat 12 / Atualizando readme" />
   </component>
 </project>
