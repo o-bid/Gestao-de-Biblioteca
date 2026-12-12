@@ -31,7 +31,7 @@ jobs:
         run: ./mvnw -B -DskipTests compile
 
       - name: Testes unitários dos serviços
-        run: ./mvnw -B -Dtest=BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest test
+        run: ./mvnw -B -Dtest=BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest,MultaServiceTest,UsuarioServiceTest test
 
   frontend:
     name: Frontend (Node 22)

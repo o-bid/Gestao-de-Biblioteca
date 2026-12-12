@@ -14,6 +14,7 @@ import com.gerenciamento.biblioteca.blumenau.model.StatusEmprestimo;
 import com.gerenciamento.biblioteca.blumenau.repository.BibliotecaRepository;
 import com.gerenciamento.biblioteca.blumenau.repository.EmprestimoRepository;
 import com.gerenciamento.biblioteca.blumenau.repository.LeitorRepository;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,11 +35,19 @@ class EmprestimoServiceTest {
     @Mock
     private LeitorRepository leitorRepository;
 
+    @Mock
+    private MultaService multaService;
+
     private EmprestimoService service;
 
     @BeforeEach
     void setUp() {
-        service = new EmprestimoService(repository, bibliotecaRepository, leitorRepository);
+        service = new EmprestimoService(
+                repository,
+                bibliotecaRepository,
+                leitorRepository,
+                multaService,
+                new BigDecimal("2.00"));
     }
 
     @Test

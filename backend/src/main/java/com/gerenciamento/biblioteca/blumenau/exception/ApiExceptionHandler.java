@@ -7,6 +7,7 @@ import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -53,6 +54,11 @@ public class ApiExceptionHandler {
                 HttpStatus.CONFLICT,
                 "Conflito no banco de dados",
                 "Os dados foram alterados ou violam uma restrição. Tente novamente com dados válidos.");
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ProblemDetail handleBadCredentials(BadCredentialsException exception) {
+        return problem(HttpStatus.UNAUTHORIZED, "Não autorizado", "E-mail ou senha inválidos.");
     }
 
     private ProblemDetail problem(HttpStatus status, String title, String detailMessage) {

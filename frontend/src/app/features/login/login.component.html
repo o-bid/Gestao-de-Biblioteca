@@ -1,0 +1,59 @@
+<section class="login-page" aria-labelledby="login-title">
+  <div class="login-card">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">📚</span>
+      <span>Biblioteca</span>
+    </div>
+
+    <header>
+      <p class="eyebrow">Acesso restrito</p>
+      <h1 id="login-title">Entrar no sistema</h1>
+      <p class="subtitle">Use seu e-mail e senha para gerenciar o acervo.</p>
+    </header>
+
+    @if (error()) {
+      <div class="message message-error" role="alert">{{ error() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" noValidate>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="username"
+          formControlName="email"
+          maxlength="255"
+          [attr.aria-invalid]="campoInvalido('email')"
+        />
+        @if (campoInvalido('email')) {
+          <small class="field-error">Informe um e-mail válido.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input
+          id="senha"
+          type="password"
+          autocomplete="current-password"
+          formControlName="senha"
+          maxlength="72"
+          [attr.aria-invalid]="campoInvalido('senha')"
+        />
+        @if (campoInvalido('senha')) {
+          <small class="field-error">Informe sua senha.</small>
+        }
+      </div>
+
+      <button class="button button-primary" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Entrando…' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="hint">
+      O primeiro administrador é criado a partir das variáveis
+      <code>ADMIN_EMAIL</code> e <code>ADMIN_PASSWORD</code> do arquivo <code>.env</code>.
+    </p>
+  </div>
+</section>

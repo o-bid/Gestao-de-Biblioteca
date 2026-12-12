@@ -1,16 +1,28 @@
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-<header class="app-header">
-  <a class="brand" routerLink="/livros" aria-label="Página inicial da Biblioteca">
-    <span class="brand-mark" aria-hidden="true">📚</span>
-    <span>Biblioteca</span>
-  </a>
-  <nav aria-label="Navegação principal">
-    <a routerLink="/livros">Acervo</a>
-    <a routerLink="/leitores">Leitores</a>
-    <a routerLink="/emprestimos">Empréstimos</a>
-  </nav>
-</header>
+@if (auth.isAuthenticated()) {
+  <header class="app-header">
+    <a class="brand" routerLink="/livros" aria-label="Página inicial da Biblioteca">
+      <span class="brand-mark" aria-hidden="true">📚</span>
+      <span>Biblioteca</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a routerLink="/livros">Acervo</a>
+      <a routerLink="/leitores">Leitores</a>
+      <a routerLink="/emprestimos">Empréstimos</a>
+      <a routerLink="/multas">Multas</a>
+      @if (auth.isAdmin()) {
+        <a routerLink="/usuarios">Usuários</a>
+      }
+    </nav>
+    <div class="user-area">
+      <span class="user-name">{{ auth.usuario()?.nome }}</span>
+      <button class="logout" type="button" (click)="auth.sair()">Sair</button>
+    </div>
+  </header>
+}
 <main id="conteudo" class="app-main">
   <router-outlet />
 </main>
-<footer class="app-footer">Gerenciamento de biblioteca • Projeto Blumenau</footer>
+@if (auth.isAuthenticated()) {
+  <footer class="app-footer">Gerenciamento de biblioteca · Projeto Blumenau</footer>
+}

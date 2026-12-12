@@ -29,10 +29,13 @@ O escopo atual cobre o **acervo de livros**, o **cadastro de leitores** e a **ci
 
 ### Backend
 
-- API REST em `/api/biblioteca`, `/api/leitores` e `/api/emprestimos`.
+- API REST em `/api/auth`, `/api/biblioteca`, `/api/leitores`, `/api/emprestimos`, `/api/multas` e `/api/usuarios`.
+- Autenticação stateless com JWT (HS256), senhas com BCrypt, perfis `ADMIN` e `BIBLIOTECARIO` e rotas protegidas por perfil.
 - CRUD de livros: criar, listar, buscar, atualizar e remover.
 - CRUD de leitores com nome, e-mail, telefone, documento e situação (ativo/inativo); e-mail e documento únicos.
+- CRUD de usuários do sistema (somente `ADMIN`), com proteção contra remover/desativar o último administrador ativo.
 - Circulação: registro de empréstimo, consulta e devolução, com status `ATIVO`/`DEVOLVIDO`.
+- Multas geradas automaticamente na devolução com atraso, com valor diário configurável e ação de pagamento.
 - Paginação, ordenação, busca textual e filtros por categoria, situação do leitor e status do empréstimo.
 - Validação de entrada com Jakarta Validation.
 - DTOs separados da entidade, mapper, service transacional e repository JPA.
@@ -45,21 +48,30 @@ O escopo atual cobre o **acervo de livros**, o **cadastro de leitores** e a **ci
 - Regras de circulação:
     - apenas leitor ativo e livro com exemplar disponível podem receber empréstimo;
     - o mesmo leitor não pode ter dois empréstimos ativos do mesmo livro;
+    - leitor com multa pendente não pode realizar novo empréstimo;
     - o empréstimo baixa `quantidadeDisponivel` e a devolução restaura;
     - a data do empréstimo não pode ser futura e a devolução prevista não pode ser anterior;
     - atraso e dias de atraso são calculados na resposta;
     - livro ou leitor com histórico de empréstimo não pode ser excluído (preserva o histórico).
+- Multas:
+    - criadas na devolução quando há atraso, com `valor = diasAtraso × MULTA_VALOR_DIARIA`;
+    - uma multa por empréstimo, com status `PENDENTE`/`PAGA`;
+    - pagamento registra a data e não pode ser repetido.
 - Controle de concorrência com `@Version` e `open-in-view=false`.
-- Migrations **Flyway** `V1__create_livros.sql` e `V2__create_leitores_e_emprestimos.sql`.
+- Migrations **Flyway** `V1__create_livros.sql`, `V2__create_leitores_e_emprestimos.sql` e `V3__create_usuarios_e_multas.sql`.
 - CORS configurável por `CORS_ALLOWED_ORIGINS`.
 - Usuário MySQL da aplicação separado do `root` no Docker Compose.
 
 ### Frontend
 
 - Angular standalone com lazy loading, reactive forms e signals.
+- Login com JWT, guarda de rotas, interceptor que adiciona o token e trata `401`.
+- Navegação condicionada ao perfil: a aba **Usuários** aparece apenas para administradores.
 - Acervo: lista responsiva com busca, filtro por categoria, paginação, editar e remover com confirmação.
 - Leitores: lista com busca e filtro por situação; formulário de criação/edição com validação, contato e documento.
 - Empréstimos: lista com busca e filtro por status, indicação de atraso e ação de devolução; formulário com seleção de livro disponível e leitor ativo.
+- Multas: lista com busca e filtro por situação, valor em BRL e ação de registrar pagamento.
+- Usuários: lista e formulário de criação/edição, com perfil, situação e troca de senha.
 - Formulários com validação e mensagens de erro do backend.
 - Estados de loading, vazio e erro, com opção de tentar novamente.
 - Proxy local `/api` configurável por `BACKEND_PORT`.
@@ -156,8 +168,13 @@ notepad .env
 | `MYSQL_ROOT_PASSWORD` | senha do usuário `root` do MySQL, separada da aplicação |
 | `MYSQL_VOLUME` | nome do volume do MySQL |
 | `CORS_ALLOWED_ORIGINS` | origens permitidas pelo CORS |
+| `JWT_SECRET` | segredo HS256 com no mínimo 32 caracteres; obrigatório |
+| `JWT_EXPIRATION_MINUTES` | validade do token em minutos (padrão `120`) |
+| `ADMIN_EMAIL` | e-mail do administrador inicial |
+| `ADMIN_PASSWORD` | senha do administrador inicial |
+| `MULTA_VALOR_DIARIA` | valor cobrado por dia de atraso (padrão `2.00`) |
 
-Preencha `DB_PASSWORD` e `MYSQL_ROOT_PASSWORD` no `.env` com valores fortes e diferentes entre si.
+Preencha `DB_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `JWT_SECRET` e `ADMIN_PASSWORD` no `.env` com valores fortes e diferentes entre si. Gere o segredo JWT com `openssl rand -base64 48` (ou outro gerador seguro).
 
 O Compose cria o banco `biblioteca` e o usuário definido em `DB_USERNAME` com acesso a ele. O backend não conecta como `root`.
 
@@ -298,7 +315,7 @@ spring.flyway.enabled=true
 
 > **Spring Boot 4:** a auto-configuração do Flyway não vem apenas com `flyway-core`. O `pom.xml` inclui `spring-boot-starter-flyway` e `flyway-mysql`. Sem o starter, o Flyway não roda e o Hibernate falha com `Schema validation: missing table [livros]`.
 
-Em um banco novo, o Flyway aplica `V1` e `V2` automaticamente na primeira inicialização. Em um banco já existente, reconcile o schema antes de usar `validate`; não apague volumes sem backup.
+Em um banco novo, o Flyway aplica `V1`, `V2` e `V3` automaticamente na primeira inicialização. Em um banco já existente, reconcile o schema antes de usar `validate`; não apague volumes sem backup.
 
 ---
 
@@ -400,6 +417,75 @@ Corpo de criação:
 - `status` aceita `ATIVO` ou `DEVOLVIDO`; `q` busca no título/autor do livro e no nome/e-mail do leitor.
 - A resposta inclui dados resumidos do livro e do leitor, datas, status, `atrasado`, `diasAtraso`, auditoria e `versao`.
 
+### Autenticação
+
+Base: `/api/auth`
+
+```http
+POST /api/auth/login
+GET  /api/auth/me
+```
+
+```json
+{
+  "email": "admin@example.com",
+  "senha": "sua-senha"
+}
+```
+
+A resposta do login contém `token` (JWT), `expiraEm` e os dados do `usuario`. Envie o token nas demais requisições:
+
+```http
+Authorization: Bearer <token>
+```
+
+- `POST /api/auth/login` é público; todas as outras rotas `/api/**` exigem token válido.
+- `/api/usuarios/**` exige perfil `ADMIN`.
+- Token ausente, inválido ou expirado retorna `401`; perfil insuficiente retorna `403`.
+- O administrador inicial é criado no primeiro start a partir de `ADMIN_EMAIL` e `ADMIN_PASSWORD`.
+
+### Multas
+
+Base: `/api/multas`
+
+```http
+GET  /api/multas?page=0&size=20&sort=criadoEm,desc&q=...&status=PENDENTE
+GET  /api/multas/{id}
+POST /api/multas/{id}/pagamento
+```
+
+- As multas são geradas automaticamente na devolução com atraso; não há `POST` manual.
+- `status` aceita `PENDENTE` ou `PAGA`; `q` busca no nome/e-mail do leitor e no título do livro.
+- `POST /{id}/pagamento` marca a multa como `PAGA` e grava `dataPagamento`; repetir retorna `409`.
+- Leitor com multa `PENDENTE` não pode realizar novo empréstimo.
+
+### Usuários
+
+Base: `/api/usuarios` (somente `ADMIN`)
+
+```http
+GET    /api/usuarios?page=0&size=20&sort=nome,asc&q=...&role=ADMIN&ativo=true
+GET    /api/usuarios/{id}
+POST   /api/usuarios
+PUT    /api/usuarios/{id}
+DELETE /api/usuarios/{id}
+```
+
+```json
+{
+  "nome": "Maria Souza",
+  "email": "maria@example.com",
+  "senha": "senha-com-8-ou-mais",
+  "role": "BIBLIOTECARIO",
+  "ativo": true
+}
+```
+
+- `role` aceita `ADMIN` ou `BIBLIOTECARIO`; o padrão é `BIBLIOTECARIO`.
+- `senha` é obrigatória no `POST` e opcional no `PUT` (em branco mantém a atual).
+- A senha nunca é retornada; o armazenamento usa hash BCrypt.
+- O último administrador ativo não pode ser removido, desativado ou rebaixado (`409`).
+
 ### Códigos de resposta
 
 | Operação | Sucesso | Erros possíveis |
@@ -410,6 +496,9 @@ Corpo de criação:
 | `PUT` | `200` | `400`, `404`, `409` |
 | `DELETE` | `204` | `404`, `409` |
 | `POST /{id}/devolucao` | `200` | `404`, `409` |
+| `POST /{id}/pagamento` | `200` | `404`, `409` |
+| Rota protegida sem token | — | `401` |
+| Rota de administrador com perfil comum | — | `403` |
 
 Erros usam `ProblemDetail`; erros de validação incluem `fieldErrors`.
 
@@ -421,11 +510,11 @@ Erros usam `ProblemDetail`; erros de validação incluem `fieldErrors`.
 
 ```powershell
 cd backend
-.\mvnw.cmd -Dtest="BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest" test
+.\mvnw.cmd -Dtest="BibliotecaServiceTest,LeitorServiceTest,EmprestimoServiceTest,MultaServiceTest,UsuarioServiceTest" test
 .\mvnw.cmd -DskipTests compile
 ```
 
-Resultado atual: **15 testes, 0 falhas** (`BibliotecaServiceTest`, `LeitorServiceTest` e `EmprestimoServiceTest`).
+Resultado atual: **25 testes, 0 falhas** (`BibliotecaServiceTest`, `LeitorServiceTest`, `EmprestimoServiceTest`, `MultaServiceTest` e `UsuarioServiceTest`).
 
 O `.\mvnw.cmd test` completo inclui `BlumenauApplicationTests.contextLoads`, que exige MySQL disponível. Rode-o com o banco ativo ou em um perfil de teste isolado.
 
@@ -438,7 +527,7 @@ npm test -- --watch=false
 npm run build
 ```
 
-Resultado atual: **2 testes, 0 falhas**; build de produção em `dist/biblioteca/browser`.
+Resultado atual: **3 testes, 0 falhas**; build de produção em `dist/biblioteca/browser`.
 
 ### Docker
 

@@ -15,11 +15,14 @@ import com.gerenciamento.biblioteca.blumenau.repository.LeitorRepository;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -45,14 +48,20 @@ public class EmprestimoService {
     private final EmprestimoRepository repository;
     private final BibliotecaRepository bibliotecaRepository;
     private final LeitorRepository leitorRepository;
+    private final MultaService multaService;
+    private final BigDecimal valorDiariaMulta;
 
     public EmprestimoService(
             EmprestimoRepository repository,
             BibliotecaRepository bibliotecaRepository,
-            LeitorRepository leitorRepository) {
+            LeitorRepository leitorRepository,
+            MultaService multaService,
+            @Value("${app.multa.valor-diaria:2.00}") BigDecimal valorDiariaMulta) {
         this.repository = repository;
         this.bibliotecaRepository = bibliotecaRepository;
         this.leitorRepository = leitorRepository;
+        this.multaService = multaService;
+        this.valorDiariaMulta = valorDiariaMulta;
     }
 
     @Transactional(readOnly = true)
@@ -106,6 +115,10 @@ public class EmprestimoService {
         if (!leitor.isAtivo()) {
             throw new ConflictException("Leitor inativo não pode realizar empréstimos.");
         }
+        if (multaService.existePendentePorLeitor(leitor.getId())) {
+            throw new ConflictException(
+                    "Leitor possui multas pendentes. Regularize antes de novos empréstimos.");
+        }
         if (livro.getQuantidadeDisponivel() <= 0) {
             throw new ConflictException("Não há exemplares disponíveis para este livro.");
         }
@@ -155,7 +168,13 @@ public class EmprestimoService {
             bibliotecaRepository.save(livro);
         }
 
-        return EmprestimoMapper.toResponse(repository.save(entity));
+        EmprestimoResponse response = EmprestimoMapper.toResponse(repository.save(entity));
+        long diasAtraso = Math.max(
+                0L, ChronoUnit.DAYS.between(entity.getDataPrevistaDevolucao(), entity.getDataDevolucao()));
+        if (diasAtraso > 0) {
+            multaService.registrarMulta(entity, diasAtraso, valorDiariaMulta);
+        }
+        return response;
     }
 
     private EmprestimoModel findEntity(Long id) {

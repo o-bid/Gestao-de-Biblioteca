@@ -1,0 +1,130 @@
+<section class="page" aria-labelledby="usuarios-title">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Administração</p>
+      <h1 id="usuarios-title">Usuários</h1>
+      <p class="subtitle">{{ totalElements() }} registro(s) encontrado(s)</p>
+    </div>
+    <a class="button button-primary" routerLink="/usuarios/novo">Novo usuário</a>
+  </header>
+
+  <form class="filters" [formGroup]="filtros" (ngSubmit)="aplicarFiltros()" role="search">
+    <div class="field">
+      <label for="busca">Busca</label>
+      <input
+        id="busca"
+        type="search"
+        formControlName="q"
+        placeholder="Nome ou e-mail"
+        maxlength="255"
+      />
+    </div>
+    <div class="field">
+      <label for="role">Perfil</label>
+      <select id="role" formControlName="role">
+        <option value="">Todos</option>
+        <option value="ADMIN">Administrador</option>
+        <option value="BIBLIOTECARIO">Bibliotecário</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="ativo">Situação</label>
+      <select id="ativo" formControlName="ativo">
+        <option value="">Todos</option>
+        <option value="true">Ativos</option>
+        <option value="false">Inativos</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button class="button button-primary" type="submit">Filtrar</button>
+      <button class="button" type="button" (click)="limparFiltros()">Limpar</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">
+      <span>{{ error() }}</span>
+      <button class="button" type="button" (click)="carregar()">Tentar novamente</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="message" role="status">Carregando usuários…</p>
+  } @else if (usuarios().length === 0 && !error()) {
+    <div class="empty-state">
+      <h2>Nenhum usuário encontrado</h2>
+      <p>Ajuste os filtros ou cadastre um novo usuário.</p>
+    </div>
+  } @else if (usuarios().length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">E-mail</th>
+            <th scope="col">Perfil</th>
+            <th scope="col">Situação</th>
+            <th scope="col"><span class="sr-only">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (usuario of usuarios(); track usuario.id) {
+            <tr>
+              <td>
+                <strong>
+                  {{ usuario.nome }}
+                  @if (usuario.id === usuarioAtualId) {
+                    <span class="badge badge-self">você</span>
+                  }
+                </strong>
+                <small>#{{ usuario.id }}</small>
+              </td>
+              <td>{{ usuario.email }}</td>
+              <td>
+                <span class="badge" [class.badge-admin]="usuario.role === 'ADMIN'">
+                  {{ rotuloRole(usuario.role) }}
+                </span>
+              </td>
+              <td>
+                <span class="badge" [class.badge-inactive]="!usuario.ativo">
+                  {{ usuario.ativo ? 'Ativo' : 'Inativo' }}
+                </span>
+              </td>
+              <td class="actions">
+                <a class="button" [routerLink]="['/usuarios', 'editar', usuario.id]">Editar</a>
+                <button
+                  class="button button-danger"
+                  type="button"
+                  [disabled]="removingId() === usuario.id || usuario.id === usuarioAtualId"
+                  [title]="
+                    usuario.id === usuarioAtualId
+                      ? 'Não é possível remover o próprio usuário'
+                      : 'Remover usuário'
+                  "
+                  (click)="remover(usuario)"
+                >
+                  {{ removingId() === usuario.id ? 'Removendo…' : 'Remover' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pagination" aria-label="Paginação de usuários">
+      <button class="button" type="button" [disabled]="page() === 0" (click)="paginaAnterior()">
+        Anterior
+      </button>
+      <span>Página {{ page() + 1 }} de {{ totalPages() || 1 }}</span>
+      <button
+        class="button"
+        type="button"
+        [disabled]="page() + 1 >= totalPages()"
+        (click)="paginaProxima()"
+      >
+        Próxima
+      </button>
+    </nav>
+  }
+</section>

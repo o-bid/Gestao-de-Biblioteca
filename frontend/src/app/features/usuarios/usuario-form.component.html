@@ -1,0 +1,101 @@
+<section class="page form-page" aria-labelledby="form-title">
+  <a class="back-link" routerLink="/usuarios">← Voltar para usuários</a>
+  <header>
+    <p class="eyebrow">Administração</p>
+    <h1 id="form-title">{{ editando ? 'Editar usuário' : 'Novo usuário' }}</h1>
+  </header>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <p role="status">Carregando dados do usuário…</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" noValidate>
+      <div class="form-grid">
+        <div class="field field-wide">
+          <label for="nome">Nome <span aria-hidden="true">*</span></label>
+          <input
+            id="nome"
+            formControlName="nome"
+            maxlength="255"
+            [attr.aria-invalid]="campoInvalido('nome')"
+          />
+          @if (campoInvalido('nome')) {
+            <small class="field-error">Informe o nome, com no máximo 255 caracteres.</small>
+          }
+        </div>
+
+        <div class="field field-wide">
+          <label for="email">E-mail <span aria-hidden="true">*</span></label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            maxlength="255"
+            [attr.aria-invalid]="campoInvalido('email')"
+          />
+          @if (campoInvalido('email')) {
+            <small class="field-error">Informe um e-mail válido.</small>
+          }
+        </div>
+
+        <div class="field field-wide">
+          <label for="senha">
+            Senha
+            @if (!editando) {
+              <span aria-hidden="true">*</span>
+            }
+          </label>
+          <input
+            id="senha"
+            type="password"
+            autocomplete="new-password"
+            formControlName="senha"
+            maxlength="72"
+            [placeholder]="editando ? 'Deixe em branco para manter a senha atual' : 'Mínimo de 8 caracteres'"
+            [attr.aria-invalid]="campoInvalido('senha')"
+          />
+          @if (campoInvalido('senha')) {
+            <small class="field-error">A senha deve ter entre 8 e 72 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="role">Perfil <span aria-hidden="true">*</span></label>
+          <select id="role" formControlName="role">
+            <option value="BIBLIOTECARIO">Bibliotecário</option>
+            <option value="ADMIN">Administrador</option>
+          </select>
+        </div>
+
+        <div class="field checkbox-field">
+          <label for="ativo">
+            <input id="ativo" type="checkbox" formControlName="ativo" />
+            Usuário ativo (pode entrar no sistema)
+          </label>
+        </div>
+      </div>
+
+      @if (editandoProprioUsuario) {
+        <p class="form-hint">
+          Você está editando o próprio usuário. Alterar o perfil ou desativar a conta pode remover
+          seu acesso administrativo.
+        </p>
+      }
+
+      <p class="form-hint">
+        Campos marcados com <span aria-hidden="true">*</span> são obrigatórios. O e-mail não pode se
+        repetir.
+      </p>
+
+      <div class="form-actions">
+        <a class="button" routerLink="/usuarios">Cancelar</a>
+        <button class="button button-primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Salvando…' : editando ? 'Salvar alterações' : 'Criar usuário' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

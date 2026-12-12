@@ -1,0 +1,121 @@
+<section class="page" aria-labelledby="multas-title">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Financeiro</p>
+      <h1 id="multas-title">Multas</h1>
+      <p class="subtitle">{{ totalElements() }} registro(s) encontrado(s)</p>
+    </div>
+  </header>
+
+  <form class="filters" [formGroup]="filtros" (ngSubmit)="aplicarFiltros()" role="search">
+    <div class="field">
+      <label for="busca">Busca</label>
+      <input
+        id="busca"
+        type="search"
+        formControlName="q"
+        placeholder="Leitor, e-mail ou livro"
+        maxlength="255"
+      />
+    </div>
+    <div class="field">
+      <label for="status">Situação</label>
+      <select id="status" formControlName="status">
+        <option value="">Todas</option>
+        <option value="PENDENTE">Pendentes</option>
+        <option value="PAGA">Pagas</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button class="button button-primary" type="submit">Filtrar</button>
+      <button class="button" type="button" (click)="limparFiltros()">Limpar</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <div class="message message-error" role="alert">
+      <span>{{ error() }}</span>
+      <button class="button" type="button" (click)="carregar()">Tentar novamente</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="message" role="status">Carregando multas…</p>
+  } @else if (multas().length === 0 && !error()) {
+    <div class="empty-state">
+      <h2>Nenhuma multa encontrada</h2>
+      <p>Multas são geradas automaticamente quando uma devolução ocorre com atraso.</p>
+    </div>
+  } @else if (multas().length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Leitor</th>
+            <th scope="col">Livro</th>
+            <th scope="col">Atraso</th>
+            <th scope="col">Valor</th>
+            <th scope="col">Situação</th>
+            <th scope="col">Pagamento</th>
+            <th scope="col"><span class="sr-only">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (multa of multas(); track multa.id) {
+            <tr>
+              <td>
+                <strong>{{ multa.leitorNome }}</strong>
+                <small>{{ multa.leitorEmail }}</small>
+              </td>
+              <td>
+                {{ multa.livroTitulo }}
+                <small>Empréstimo #{{ multa.emprestimoId }}</small>
+              </td>
+              <td>{{ multa.diasAtraso }} dia(s)</td>
+              <td>
+                <strong>{{ formatarValor(multa.valor) }}</strong>
+              </td>
+              <td>
+                @if (multa.status === 'PAGA') {
+                  <span class="badge badge-paid">Paga</span>
+                } @else {
+                  <span class="badge badge-pending">Pendente</span>
+                }
+              </td>
+              <td>{{ formatarData(multa.dataPagamento) }}</td>
+              <td class="actions">
+                @if (multa.status === 'PENDENTE') {
+                  <button
+                    class="button button-primary"
+                    type="button"
+                    [disabled]="payingId() === multa.id"
+                    (click)="pagar(multa)"
+                  >
+                    {{ payingId() === multa.id ? 'Registrando…' : 'Pagar' }}
+                  </button>
+                } @else {
+                  <span class="muted">—</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pagination" aria-label="Paginação de multas">
+      <button class="button" type="button" [disabled]="page() === 0" (click)="paginaAnterior()">
+        Anterior
+      </button>
+      <span>Página {{ page() + 1 }} de {{ totalPages() || 1 }}</span>
+      <button
+        class="button"
+        type="button"
+        [disabled]="page() + 1 >= totalPages()"
+        (click)="paginaProxima()"
+      >
+        Próxima
+      </button>
+    </nav>
+  }
+</section>

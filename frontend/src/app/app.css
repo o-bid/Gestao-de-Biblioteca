@@ -45,6 +45,33 @@ nav a:hover {
 .app-main {
   padding: 1.5rem 1.25rem 3rem;
 }
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.user-name {
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.logout {
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  padding: 0.4rem 0.65rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.logout:hover {
+  background: var(--surface-hover);
+  color: var(--accent);
+}
 .app-footer {
   text-align: center;
   color: var(--muted);
