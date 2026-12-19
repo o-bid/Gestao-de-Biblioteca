@@ -118,6 +118,24 @@ nav a.active {
   left: 0.5rem;
 }
 
+.theme-toggle {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  padding: 0;
+}
+.theme-toggle:hover {
+  background: var(--surface-hover);
+}
+
+.app-main {
+  min-height: 60vh;
+}
+
 @media (max-width: 600px) {
   .app-header {
     align-items: flex-start;

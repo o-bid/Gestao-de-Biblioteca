@@ -1,0 +1,12 @@
+<div class="toast-container" aria-live="polite" aria-atomic="true">
+  @for (t of toast.list(); track t.id) {
+    <div
+      class="toast toast-{{ t.type }}"
+      role="alert"
+      [attr.aria-label]="t.message"
+    >
+      <span class="toast-message">{{ t.message }}</span>
+      <button class="toast-close" type="button" (click)="dismiss(t.id)" aria-label="Fechar notificação">✕</button>
+    </div>
+  }
+</div>

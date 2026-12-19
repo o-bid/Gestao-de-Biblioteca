@@ -45,11 +45,18 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background:
-    radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent),
-    var(--background);
+  background: var(--background);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+[data-theme='dark'] body {
+  background:
+    radial-gradient(
+      1200px 500px at 10% -10%,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent
+    ),
+    var(--background);
 }
 a {
   color: inherit;
@@ -83,3 +90,389 @@ a:focus-visible {
 input::placeholder {
   color: var(--muted);
 }
+
+/* ============================================================
+   Design System — Componentes de UI compartilhados
+   ============================================================ */
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.55rem 0.85rem;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+.btn:hover {
+  background: var(--surface-hover);
+}
+.btn:active {
+  transform: translateY(0.5px);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+}
+.btn-danger:hover {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+.btn-ghost:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.btn-sm {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+}
+.btn-icon {
+  gap: 0.25rem;
+}
+/* Botões fim */
+
+/* Inputs */
+.input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+}
+.input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* Cards */
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  box-shadow: 0 12px 28px color-mix(in srgb, #000 6%, transparent);
+}
+.card-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.card-value {
+  font-size: 1.85rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.card-hint {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Mensagens */
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  margin: 0 0 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.message-error {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--muted) 16%, transparent);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge-open {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+.badge-late,
+.badge-pending {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+.badge-paid {
+  background: color-mix(in srgb, #1e9e63 18%, transparent);
+  color: #1e9e63;
+}
+/* Badges fim */
+
+/* Estados vazios */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.9rem;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+.empty-state h2 {
+  margin: 0.5rem 0 0.25rem;
+  color: var(--text);
+  font-size: 1.25rem;
+}
+.empty-state p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.empty-state .illustration {
+  width: 150px;
+  height: auto;
+  margin-bottom: 0.75rem;
+  opacity: 0.7;
+}
+
+/* Páginas e cabeçalho de página */
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Tabelas */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.75rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 600;
+}
+tbody tr {
+  transition: background 120ms ease;
+}
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Paginação */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+/* Skeleton (estado de carregamento) */
+.skeleton {
+  overflow: hidden;
+  position: relative;
+  border-radius: 0.5rem;
+  background: var(--surface-hover);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent
+  );
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+.skeleton-text {
+  height: 1rem;
+  border-radius: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+.skeleton-text.h1 {
+  height: 1.6rem;
+  width: 30%;
+}
+.skeleton-text.h2 {
+  height: 1.2rem;
+  width: 20%;
+}
+.skeleton-text.p {
+  height: 0.95rem;
+  width: 100%;
+}
+.skeleton-line {
+  width: 100%;
+  height: 0.95rem;
+  border-radius: 0.35rem;
+}
+.skeleton-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+}
+
+@keyframes skeleton-pulse {
+  0% {
+    transform: translateX(-100%);
+  }
+  40%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Animação de entrada de página */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.enter {
+  animation: fade-in 500ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .card,
+  .message,
+  table tbody tr,
+  .enter {
+    transition: none !important;
+    animation: none !important;
+  }
+  .skeleton::after {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
+/* Variantes de tema manual (data-theme) — sobrescrevem as preferências do sistema */
+[data-theme='light'] {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f5f7fb;
+  --text: #172033;
+  --muted: #647089;
+  --border: #e2e7ef;
+  --accent: #315bdc;
+  --accent-hover: #2448bd;
+  --danger: #b4233c;
+}
+[data-theme='dark'] {
+  --background: #111522;
+  --surface: #1a2132;
+  --surface-hover: #242d42;
+  --text: #edf1f8;
+  --muted: #a9b3c7;
+  --border: #344057;
+  --accent: #8da7ff;
+  --accent-hover: #a9b9ff;
+  --danger: #ff8da0;
+}
+[data-theme='dark'] body {
+  background:
+    radial-gradient(
+      1200px 500px at 10% -10%,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent
+    ),
+    var(--background);
+}
+/* Tema fim */
+

@@ -41,9 +41,39 @@
   }
 
   @if (loading()) {
-    <p class="message" role="status">Carregando empréstimos…</p>
+    <div class="skeleton-list" role="status" aria-label="Carregando empréstimos">
+      <div class="skeleton-row">
+        <div class="skeleton-circle"></div>
+        <div class="skeleton-text h1"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+      </div>
+      <div class="skeleton-row">
+        <div class="skeleton-circle"></div>
+        <div class="skeleton-text h1"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+      </div>
+    </div>
   } @else if (emprestimos().length === 0 && !error()) {
     <div class="empty-state">
+      <svg class="illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="96" height="64" x="12" y="22" rx="6" fill="none" stroke="currentColor" stroke-width="2" opacity="0.25" />
+        <path d="M24 44h20M54 44h20M84 44h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.35" />
+        <circle cx="28" cy="84" r="7" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35" />
+        <circle cx="92" cy="84" r="7" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35" />
+        <path d="M56 76l4 4M60 76l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+      </svg>
       <h2>Nenhum empréstimo encontrado</h2>
       <p>Ajuste os filtros ou registre um novo empréstimo.</p>
     </div>

@@ -20,7 +20,7 @@ function readRootEnv() {
 }
 
 const rootEnv = readRootEnv();
-const backendPort = process.env.BACKEND_PORT || rootEnv.BACKEND_PORT || '8083';
+const backendPort = process.env.SERVER_PORT || rootEnv.SERVER_PORT || rootEnv.BACKEND_PORT || '8083';
 const backendHost = process.env.BACKEND_HOST || rootEnv.BACKEND_HOST || 'localhost';
 
 module.exports = {

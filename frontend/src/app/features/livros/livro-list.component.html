@@ -37,9 +37,43 @@
   }
 
   @if (loading()) {
-    <p class="message" role="status">Carregando livros…</p>
+    <div class="skeleton-list" role="status" aria-label="Carregando acervo">
+      <div class="skeleton-row">
+        <div class="skeleton-circle"></div>
+        <div class="skeleton-text h1"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+      </div>
+      <div class="skeleton-row">
+        <div class="skeleton-circle"></div>
+        <div class="skeleton-text h1"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+      </div>
+      <div class="skeleton-row">
+        <div class="skeleton-circle"></div>
+        <div class="skeleton-text h1"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+        <div class="skeleton-text p"></div>
+      </div>
+    </div>
   } @else if (livros().length === 0 && !error()) {
     <div class="empty-state">
+      <svg class="illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="96" height="64" x="12" y="22" rx="6" fill="none" stroke="currentColor" stroke-width="2" opacity="0.25" />
+        <path d="M24 44h20M54 44h20M84 44h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.35" />
+        <circle cx="28" cy="84" r="7" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35" />
+        <circle cx="92" cy="84" r="7" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35" />
+      </svg>
       <h2>Nenhum livro encontrado</h2>
       <p>Ajuste os filtros ou cadastre um novo livro.</p>
     </div>

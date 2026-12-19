@@ -117,3 +117,11 @@ form {
 code {
   font-size: 0.76rem;
 }
+
+.login-illustration {
+  width: 150px;
+  height: auto;
+  margin: 0 auto 0.5rem;
+  opacity: 0.55;
+}
+

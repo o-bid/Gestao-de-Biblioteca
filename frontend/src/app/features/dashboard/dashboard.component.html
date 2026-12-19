@@ -24,12 +24,14 @@
   } @else if (resumo(); as r) {
     <div class="cards">
       <a class="card" routerLink="/livros">
+        <div class="card-icon" aria-hidden="true">📖</div>
         <span class="card-label">Títulos no acervo</span>
         <strong class="card-value">{{ r.titulos }}</strong>
         <span class="card-hint">{{ r.exemplaresDisponiveis }} de {{ r.exemplaresTotal }} exemplares disponíveis</span>
       </a>
 
       <a class="card" routerLink="/emprestimos">
+        <div class="card-icon" aria-hidden="true">🔁</div>
         <span class="card-label">Empréstimos ativos</span>
         <strong class="card-value">{{ r.emprestimosAtivos }}</strong>
         @if (r.emprestimosAtrasados > 0) {
@@ -40,12 +42,14 @@
       </a>
 
       <a class="card" routerLink="/leitores">
+        <div class="card-icon" aria-hidden="true">👥</div>
         <span class="card-label">Leitores ativos</span>
         <strong class="card-value">{{ r.leitoresAtivos }}</strong>
         <span class="card-hint">{{ r.leitoresTotal }} cadastrados no total</span>
       </a>
 
       <a class="card" routerLink="/multas">
+        <div class="card-icon" aria-hidden="true">💰</div>
         <span class="card-label">Multas pendentes</span>
         <strong class="card-value">{{ r.multasPendentes }}</strong>
         <span class="card-hint" [class.danger]="r.valorMultasPendentes > 0">
@@ -55,6 +59,7 @@
 
       @if (auth.isAdmin()) {
         <a class="card" routerLink="/usuarios">
+          <div class="card-icon" aria-hidden="true">⚙️</div>
           <span class="card-label">Cadastros pendentes</span>
           <strong class="card-value">{{ r.usuariosPendentes }}</strong>
           <span class="card-hint">Aguardando aprovação de administrador</span>

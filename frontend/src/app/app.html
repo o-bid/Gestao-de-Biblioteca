@@ -2,7 +2,15 @@
 @if (auth.isAuthenticated()) {
   <header class="app-header">
     <a class="brand" routerLink="/painel" aria-label="Página inicial da Biblioteca">
-      <span class="brand-mark" aria-hidden="true">📚</span>
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="20" height="20" x="6" y="6" rx="4" stroke="currentColor" stroke-width="2.5" />
+        <path
+          d="M8 14h4M14 14h4M10 10l2 2M12 12l2 2"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
       <span>Biblioteca</span>
     </a>
     <nav aria-label="Navegação principal">
@@ -28,17 +36,22 @@
       }
     </nav>
     <div class="user-area">
+      <button class="btn btn-ghost btn-icon theme-toggle" type="button" (click)="theme.toggle()" [attr.title]="themeTitle()">
+        <span aria-hidden="true">{{ themeIcon() }}</span>
+        <span class="sr-only">{{ themeTitle() }}</span>
+      </button>
       <span class="user-avatar" aria-hidden="true">
         {{ auth.usuario()?.nome?.charAt(0)?.toUpperCase() }}
       </span>
       <span class="user-name">{{ auth.usuario()?.nome }}</span>
-      <button class="logout" type="button" (click)="auth.sair()">Sair</button>
+      <button class="btn btn-danger btn-sm" type="button" (click)="auth.sair()">Sair</button>
     </div>
   </header>
 }
-<main id="conteudo" class="app-main">
+<main id="conteudo" class="app-main enter">
   <router-outlet />
 </main>
+<app-toast />
 @if (auth.isAuthenticated()) {
   <footer class="app-footer">Gerenciamento de biblioteca · Projeto Blumenau</footer>
 }

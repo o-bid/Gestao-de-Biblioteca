@@ -229,3 +229,22 @@ td strong {
     flex-wrap: wrap;
   }
 }
+
+/* Skeleton da lista de empréstimos */
+.skeleton-list {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem 0;
+}
+.skeleton-row {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr 1fr 1fr 1fr 1fr 1fr 1fr auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+.skeleton-row:last-child {
+  border-bottom: 0;
+}
+
